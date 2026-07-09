@@ -1,0 +1,86 @@
+STAT DE FUNCTII																					
+Anul universitar 2026 - 2027																					
+																					
+Nr.	Denumirea postului	"Numele
+si prenumele
+/ Vacant"	"Titlul stiintific
+(Dr. / Drd.)"	"Vechime in
+invatamant sup."	Contract durata nedeterminata (DN) / durata determinata (DD)	Denumire disciplina	Facultatea	Ciclul de studii (L/M)	Limba predare (R/E/F/G)	Anul de studii	Seria	Nr. grupe	Nr. subgrupe	Activitati didactice				Medie ore did. 	Total ore		
+														Sem. 1		Sem. 2					"Va rog sa verificati HEADER-ul si FOOTER-ul acestui fisier.
+
+COMPLETATI / NU MODIFICATI"
+														Curs	Apl.	Curs	Apl.				
+														ore_f sapt.	ore_f sapt.	ore_f sapt.	ore_f sapt.	ore_c sapt.	ore/an		
+1	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Teoria Sistemelor I	Aut		RO	0	AA	5	10	3				6	84		
+2	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Tehnici de Optimizare	Aut.		RO	0	AB	5	10	1	1			1	14		
+3	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Metode numerice			RO	2	1	4	8					1	14		
+4	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Tehnici de Analiz? �n Ingineria Sistemelor			RO	2	1	4	8					1	14		
+5	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Tehnici de Optimizare	Aut.		RO	0	AB	5	10	4				8	112		
+6	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Teoria Sistemelor I	Aut		RO	0	AB	5	10	3				6	84		
+7	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Teoria Sistemelor I	Aut		RO	0	AC	5	10	3				6	84		
+8	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Teoria Sistemelor II	Aut		RO	0	AA	5	10			3		6	84		
+9	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Teoria Sistemelor II	Aut		RO	0	AB	5	10			3		6	84		
+10	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Tehnici de Optimizare	Aut.		RO	0	AB	5	10	4				8	112		
+11	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AC	5	10			3		6	84		
+12	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AC	5	10			1	1	1	14		
+13	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AC	5	10			1	1	1	14		
+14	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AC	5	10			1	1	1	14		
+15	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AC	5	10			1	1	1	14		
+16	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AC	5	10			1	1	1	14		
+17	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AC	5	10			1	1	1	14		
+18	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AC	5	10			1	1	1	14		
+19	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AC	5	10			1	1	1	14		
+20	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AC	5	10			1	1	1	14		
+21	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Calcul Numeric in Automatica	Aut.		RO	0	AA	5	10	3				6	84		
+22	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Calcul Numeric in Automatica	Aut.		RO	0	AA	5	10	1	1			1	14		
+23	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Calcul Numeric in Automatica	Aut.		RO	0	AA	5	10	1	1			1	14		
+24	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Calcul Numeric in Automatica	Aut.		RO	0	AA	5	10	1	1			1	14		
+25	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Calcul Numeric in Automatica	Aut.		RO	0	AA	5	10	1	1			1	14		
+26	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Teoria Sistemelor I	Aut		RO	0	AB	5	10	3				6	84		
+27	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Calcul Numeric in Automatica	Aut.		RO	0	AA	5	10	1	1			1	14		
+28	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Calcul Numeric in Automatica	Aut.		RO	0	AA	5	10	1	1			1	14		
+29	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Calcul Numeric in Automatica	Aut.		RO	0	AA	5	10	1	1			1	14		
+30	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Calcul Numeric in Automatica	Aut.		RO	0	AA	5	10	1	1			1	14		
+31	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Calcul Numeric in Automatica	Aut.		RO	0	AA	5	10	1	1			1	14		
+32	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Calcul Numeric in Automatica	Aut.		RO	0	AA	5	10	1	1			1	14		
+33	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Calcul Numeric in Automatica	Aut.		RO	0	AA	5	10	1	1			1	14		
+34	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Calcul Numeric in Automatica	Aut.		RO	0	AA	5	10	1	1			1	14		
+35	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Calcul Numeric in Automatica	Aut.		RO	0	AA	5	10	1	1			1	14		
+36	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Calcul Numeric in Automatica	Aut.		RO	0	AA	5	10	1	1			1	14		
+37	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Calcul Numeric in Automatica	Aut.		RO	0	AA	5	10	1	1			1	14		
+38	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Teoria Sistemelor I	Aut		RO	0	AC	5	10	3				6	84		
+39	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AB	5	10	3				6	84		
+40	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AB	5	10	1	1			1	14		
+41	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AB	5	10	1	1			1	14		
+42	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AB	5	10	1	1			1	14		
+43	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AB	5	10	1	1			1	14		
+44	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AB	5	10	1	1			1	14		
+45	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AB	5	10	1	1			1	14		
+46	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AB	5	10	1	1			1	14		
+47	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AB	5	10	1	1			1	14		
+48	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AB	5	10	1	1			1	14		
+49	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AB	5	10	1	1			1	14		
+50	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AB	5	10	1	1			1	14		
+51	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Teoria Sistemelor II	Aut		RO	0	AA	5	10			3		6	84		
+52	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AB	5	10	1	1			1	14		
+53	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AB	5	10	1	1			1	14		
+54	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AB	5	10	1	1			1	14		
+55	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AB	5	10	1	1			1	14		
+56	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AC	5	10	3				6	84		
+57	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AC	5	10	1	1			1	14		
+58	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AC	5	10	1	1			1	14		
+59	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AC	5	10	1	1			1	14		
+60	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AC	5	10	1	1			1	14		
+61	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AC	5	10	1	1			1	14		
+62	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AC	5	10	1	1			1	14		
+63	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AC	5	10	1	1			1	14		
+64	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AC	5	10	1	1			1	14		
+65	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AC	5	10	1	1			1	14		
+66	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Teoria Sistemelor II	Aut		RO	0	AB	5	10			3		6	84		
+67	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AC	5	10	1	1			1	14		
+68	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AC	5	10	1	1			1	14		
+69	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AC	5	10	1	1			1	14		
+70	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AC	5	10	1	1			1	14		
+71	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AC	5	10	1	1			1	14		
+72	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AC	5	10	1	1			1	14		
+73	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Modelare si Simulare	Aut.		RO	0	AA	5	10			3		6	84		

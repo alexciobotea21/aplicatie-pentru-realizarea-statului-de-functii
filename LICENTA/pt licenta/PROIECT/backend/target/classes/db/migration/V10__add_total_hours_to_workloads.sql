@@ -1,0 +1,2 @@
+ALTER TABLE workloads
+  ADD COLUMN IF NOT EXISTS total_hours NUMERIC(8,2);

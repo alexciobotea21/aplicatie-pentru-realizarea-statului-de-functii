@@ -1,0 +1,26 @@
+STAT DE FUNCTII																					
+Anul universitar 2026 - 2027																					
+																					
+Nr.	Denumirea postului	"Numele
+si prenumele
+/ Vacant"	"Titlul stiintific
+(Dr. / Drd.)"	"Vechime in
+invatamant sup."	Contract durata nedeterminata (DN) / durata determinata (DD)	Denumire disciplina	Facultatea	Ciclul de studii (L/M)	Limba predare (R/E/F/G)	Anul de studii	Seria	Nr. grupe	Nr. subgrupe	Activitati didactice				Medie ore did. 	Total ore		
+														Sem. 1		Sem. 2					"Va rog sa verificati HEADER-ul si FOOTER-ul acestui fisier.
+
+COMPLETATI / NU MODIFICATI"
+														Curs	Apl.	Curs	Apl.				
+														ore_f sapt.	ore_f sapt.	ore_f sapt.	ore_f sapt.	ore_c sapt.	ore/an		
+1	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Teoria Sistemelor I	Aut		RO	0	AA	5	10	3				6	84		
+2	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Tehnici de Optimizare	Aut.		RO	0	AB	5	10	1	1			1	14		
+3	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Metode numerice			RO	2	1	4	8					1	14		
+4	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Tehnici de Analiz? �n Ingineria Sistemelor			RO	2	1	4	8					1	14		
+5	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Tehnici de Optimizare	Aut.		RO	0	AB	5	10	4				8	112		
+6	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Teoria Sistemelor I	Aut		RO	0	AB	5	10	3				6	84		
+7	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Teoria Sistemelor I	Aut		RO	0	AC	5	10	3				6	84		
+8	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Teoria Sistemelor II	Aut		RO	0	AA	5	10			3		6	84		
+9	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Teoria Sistemelor II	Aut		RO	0	AB	5	10			3		6	84		
+10	Prof.	TERTISCO Mihai	dr. ing.	0	DN	Tehnici de Optimizare	Aut.		RO	0	AB	5	10	4				8	112		
+11	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AC	5	10			3		6	84		
+12	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AC	5	10			1	1	1	14		
+13	Prof.	TERTISCO Mihai	dr. ing.	0	DN		Aut.			0	AC	5	10			1	1	1	14		

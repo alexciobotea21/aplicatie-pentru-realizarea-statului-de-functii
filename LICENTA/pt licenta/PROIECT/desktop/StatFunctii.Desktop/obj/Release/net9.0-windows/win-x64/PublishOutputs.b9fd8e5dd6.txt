@@ -1,0 +1,5 @@
+C:\Users\Alex Ciobotea\Desktop\LICENTA\pt licenta\PROIECT\dist-executable\desktop\StatFunctii.pdb
+C:\Users\Alex Ciobotea\Desktop\LICENTA\pt licenta\PROIECT\dist-executable\desktop\Microsoft.Web.WebView2.Core.xml
+C:\Users\Alex Ciobotea\Desktop\LICENTA\pt licenta\PROIECT\dist-executable\desktop\Microsoft.Web.WebView2.WinForms.xml
+C:\Users\Alex Ciobotea\Desktop\LICENTA\pt licenta\PROIECT\dist-executable\desktop\Microsoft.Web.WebView2.Wpf.xml
+C:\Users\Alex Ciobotea\Desktop\LICENTA\pt licenta\PROIECT\dist-executable\desktop\StatFunctii.exe

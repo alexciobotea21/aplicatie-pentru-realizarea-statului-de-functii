@@ -1,0 +1,70 @@
+AIS,,,,,,,,,,,,,,,,,,,,
+Program AIA,,,,,,,,,,,,,,,,,,,,
+,Disciplina,Departament,An,Semestru,Nr ore curs,Nr ore seminar,Nr ore lab,Nr ore proiect,Serie,Nr grupe,Nr de semigrupe,Total ore curs,Total  ore aplicatii,Total h Seminar,Total h lab,Total  h Proiect,Total h Curs,Total C (echivalete 1h curs= 2h fizice),Total A,Nr. ore
+11A2,Informatic? aplicat? 1 (introducere in automatica),AIS,1,1,2,0,1,0,1,5,9,2,9,0,9,0,2,4,9,182
+AA,Proiectarea algoritmilor,AIS,1,2,3,0,2,0,1,4,8,3,16,0,16,0,3,6,16,308
+AB,Proiectarea algoritmilor,AIS,1,2,3,0,2,0,1,4,8,3,16,0,16,0,3,6,16,308
+AC,Proiectarea algoritmilor,AIS,1,2,3,0,2,0,1,4,8,3,16,0,16,0,3,6,16,308
+AA,Programare orientata pe obiecte,AIS,2,3,3,0,2,0,1,4,8,3,16,0,16,0,3,6,16,308
+AA,Metode numerice,AIS,2,3,3,1,1,0,1,4,8,3,12,4,8,0,3,6,12,252
+AA,Semnale si Sisteme,AIS,2,3,3,0,2,0,1,4,8,3,16,0,16,0,3,6,16,308
+AA,Tehnici de Analiz? în Ingineria Sistemelor,AIS,2,3,2,0,1,0,1,4,8,2,8,0,8,0,2,4,8,168
+AB,Programare orientata pe obiecte,AIS,2,3,3,0,2,0,1,4,8,3,16,0,16,0,3,6,16,308
+AB,Metode numerice,AIS,2,3,3,1,1,0,1,4,8,3,12,4,8,0,3,6,12,252
+AB,Semnale si Sisteme,AIS,2,3,3,0,2,0,1,4,8,3,16,0,16,0,3,6,16,308
+AB,Tehnici de Analiz? în Ingineria Sistemelor,AIS,2,3,2,0,1,0,1,4,8,2,8,0,8,0,2,4,8,168
+AC,Programare orientata pe obiecte,AIS,2,3,3,0,2,0,1,3,6,3,12,0,12,0,3,6,12,252
+AC,Metode numerice,AIS,2,3,3,1,1,0,1,3,6,3,9,3,6,0,3,6,9,210
+AC,Semnale si Sisteme,AIS,2,3,3,0,2,0,1,3,6,3,12,0,12,0,3,6,12,252
+AC,Tehnici de Analiz? în Ingineria Sistemelor,AIS,2,3,2,0,1,0,1,3,6,2,6,0,6,0,2,4,6,140
+AA,Teoria sistemelor automate,AIS,2,4,3,0,2,0,1,4,8,3,16,0,16,0,3,6,16,308
+AA,Optimiz?ri,AIS,2,4,3,1,1,0,1,4,8,3,12,4,8,0,3,6,12,252
+AB,Ma?ini electrice ?i ac?ion?ri,AIS,2,4,2,0,1,0,1,4,8,2,8,0,8,0,2,4,8,168
+AB,Teoria sistemelor automate,AIS,2,4,3,0,2,0,1,4,8,3,16,0,16,0,3,6,16,308
+AC,Ma?ini electrice ?i ac?ion?ri,AIS,2,4,2,0,1,0,1,3,6,2,6,0,6,0,2,4,6,140
+AC,Teoria sistemelor automate,AIS,2,4,3,0,2,0,1,3,6,3,12,0,12,0,3,6,12,252
+AA,Modelare ?i simulare,AIS,3,5,2,0,2,0,1,3,6,2,12,0,12,0,2,4,12,224
+AB,Modelare ?i simulare,AIS,3,5,2,0,2,0,1,4,8,2,16,0,16,0,2,4,16,280
+AB,Tehnici de invatare automata,AIS,3,5,2,0,1,0,1,4,8,2,8,0,8,0,2,4,8,168
+AC,Modelare ?i simulare,AIS,3,5,2,0,2,0,1,3,6,2,12,0,12,0,2,4,12,224
+AC,Tehnici de invatare automata,AIS,3,5,2,0,1,0,1,3,6,2,6,0,6,0,2,4,6,140
+B,Prelucrarea semnalelor,AIS,3,5,2,0,1,1,1,5,10,2,15,0,10,5,2,4,15,266
+B,Programarea aplicatiilor de timp real,AIS,3,5,2,0,2,0,1,5,10,2,20,0,20,0,2,4,20,336
+AA,Ingineria reglarii automate,AIS,3,6,3,0,2,0,1,3,6,3,12,0,12,0,3,6,12,252
+AB,Ingineria reglarii automate,AIS,3,6,3,0,2,0,1,4,8,3,16,0,16,0,3,6,16,308
+AC,Ingineria reglarii automate,AIS,3,6,3,0,2,0,1,3,6,3,12,0,12,0,3,6,12,252
+B,Control optimal,AIS,3,6,2,0,2,0,1,5,10,2,20,0,20,0,2,4,20,336
+B,Microcontrolere - arhitecturi si programare,AIS,3,6,2,0,1,0,1,5,10,2,10,0,10,0,2,4,10,196
+A,Sisteme de conducere a proceselor industriale,AIS,4,7,3,0,2,0,1,6,11,3,22,0,22,0,3,6,22,392
+A,Identificarea sistemelor,AIS,4,7,3,0,2,0,1,6,11,3,22,0,22,0,3,6,22,392
+B,Sisteme de conducere a proceselor industriale,AIS,4,7,3,0,2,0,1,5,10,3,20,0,20,0,3,6,20,364
+B,Identificarea sistemelor,AIS,4,7,3,0,2,0,1,5,10,3,20,0,20,0,3,6,20,364
+B,Sisteme avansate de comunicatii,AIS,4,7,2,0,2,0,1,5,10,2,20,0,20,0,2,4,20,336
+B,Sisteme numerice de conducere,AIS,4,7,2,0,2,0,1,5,10,2,20,0,20,0,2,4,20,336
+B1,Sisteme neliniare,AIS,4,8,2,0,2,0,1,1,2,2,4,0,4,0,2,4,4,112
+B1,Reglare robusta si aplicatii,AIS,4,8,2,0,2,0,1,1,2,2,4,0,4,0,2,4,4,112
+B1,Reconfigurarea optimala a sistemelor automate,AIS,4,8,2,0,2,0,1,1,2,2,4,0,4,0,2,4,4,112
+B2,SCADA si Sisteme integrate de conducere,AIS,4,8,2,0,2,0,1,2,4,2,8,0,8,0,2,4,8,168
+B2,Retele industriale de calculatoare,AIS,4,8,2,0,2,0,1,2,4,2,8,0,8,0,2,4,8,168
+B2,Proiectarea sistemelor informatice de timp real,AIS,4,8,2,0,2,0,1,2,4,2,8,0,8,0,2,4,8,168
+B3,Modelarea sistemelor biologice,AIS,4,8,2,0,2,0,1,1,2,2,4,0,4,0,2,4,4,112
+B3,Algoritmi in bioinformatica,AIS,4,8,2,0,2,0,1,1,2,2,4,0,4,0,2,4,4,112
+B3,Inginerie biomedicala,AIS,4,8,2,0,2,0,1,1,2,2,4,0,4,0,2,4,4,112
+B4,Strategii avansate de conducere,AIS,4,8,2,0,2,0,1,2,3,2,6,0,6,0,2,4,6,140
+B4,Conducerea proceselor complexe,AIS,4,8,2,0,2,0,1,2,3,2,6,0,6,0,2,4,6,140
+B4,Sisteme autonome,AIS,4,8,2,0,2,0,1,2,3,2,6,0,6,0,2,4,6,140
+,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,127,254,619,12222
+,,,,,,,,,,,,,,,,,1778,,8666,
+,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,
+Program CTI,,,,,,,,,,,,,,,,,,,,
+,Disciplina,Departament,An,Sem,C,S,L,P,Serie,Grupe,Sg,Total C,Total A,Total S,Total L,Total P,Total C,Total Cc,Total A,Nr. ore
+32CO8,Teoria sistemelor,AIS,3,6,3,0,2,0,1,4,8,3,16,0,16,0,3,6,16,308
+,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,3,6,16,308
+,,,,,,,,,,,,,,,,,42,,224,
+,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,1820,,8890,12530

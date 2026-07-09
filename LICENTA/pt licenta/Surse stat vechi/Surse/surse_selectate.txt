@@ -1,0 +1,2525 @@
+//---------------------------------------------------------------------------
+#include <vcl.h>
+#pragma hdrstop
+
+#include "main.h"
+#include "personal.h"
+#include "grade.h"
+#include "setari.h"
+#include "nota.h"
+#include "discipline.h"
+#include "optimizare.h"
+#include "stat.h"
+#include "situatie.h"
+#include "raport.h"
+#include "about.h"
+//---------------------------------------------------------------------------
+#pragma package(smart_init)
+#pragma resource "*.dfm"
+TF_main *F_main;
+bool mainerr=false;
+//---------------------------------------------------------------------------
+__fastcall TF_main::TF_main(TComponent* Owner)
+        : TForm(Owner)
+{
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_main::FormCreate(TObject *Sender)
+{
+        AppPath=ExtractFilePath(ParamStr(0));
+        DB_Path=AppPath+"db1.mdb";
+        connect();
+}
+//---------------------------------------------------------------------------
+void TF_main::connect()
+{
+	try
+	{
+                ADOConnection1->Close();
+                ADOConnection1->ConnectionString="Provider=Microsoft.Jet.OLEDB.4.0;Data Source="+DB_Path+";Persist Security Info=False";
+		ADOConnection1->Open();
+	}
+	catch(...)
+	{
+		ADOConnection1->Close();
+                ShowMessage("Cannot find the database!");
+                if (find_way->Execute())
+                {
+                        DB_Path=find_way->FileName;
+                        ADOConnection1->ConnectionString="Provider=Microsoft.Jet.OLEDB.4.0;Data Source="+DB_Path+";Persist Security Info=False";
+                        try{
+                                ADOConnection1->Open();
+                        }
+                        catch (Exception &exception)
+                        {
+                        		Application->ShowException(&exception);
+                                        mainerr=true;
+                        }
+                }
+                else
+                        mainerr=true;
+        }
+        if(!ADOConnection1->Connected)
+                mainerr=true;
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_main::Personal1Click(TObject *Sender)
+{
+        F_personal->ShowModal();        
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_main::Grade1Click(TObject *Sender)
+{
+        F_grade->ShowModal();        
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_main::Setari1Click(TObject *Sender)
+{
+        F_setari->ShowModal();
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_main::Nota1Click(TObject *Sender)
+{
+        F_nota->ShowModal();
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_main::Discipline1Click(TObject *Sender)
+{
+        F_discipline->ShowModal();
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_main::Optimizare1Click(TObject *Sender)
+{
+        F_optimizare->ShowModal();
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_main::Stat1Click(TObject *Sender)
+{
+        F_stat->ShowModal();
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_main::Situatie1Click(TObject *Sender)
+{
+        F_situatie->ShowModal();
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_main::Raport1Click(TObject *Sender)
+{
+        F_raport->ADOQuery1->Active=true;
+        F_raport->Raport->Preview();
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_main::Ajutor1Click(TObject *Sender)
+{
+       F_about->ShowModal();
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_main::FormShow(TObject *Sender)
+{
+        F_about->ShowModal();
+}
+//---------------------------------------------------------------------------
+
+//---------------------------------------------------------------------------
+#include <vcl.h>
+#pragma hdrstop
+//---------------------------------------------------------------------------
+USEFORM("main.cpp", F_main);
+USEFORM("personal.cpp", F_personal);
+USEFORM("grade.cpp", F_grade);
+USEFORM("setari.cpp", F_setari);
+USEFORM("nota.cpp", F_nota);
+USEFORM("discipline.cpp", F_discipline);
+USEFORM("optimizare.cpp", F_optimizare);
+USEFORM("stat.cpp", F_stat);
+USEFORM("situatie.cpp", F_situatie);
+USEFORM("raport.cpp", F_raport);
+USEFORM("about.cpp", F_about);
+//---------------------------------------------------------------------------
+extern bool mainerr;
+//---------------------------------------------------------------------------
+WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
+{
+        try
+        {
+                 mainerr=false;
+                 Application->Initialize();
+                 Application->Title = "Stat de functiuni";
+                 Application->CreateForm(__classid(TF_main), &F_main);
+                 Application->CreateForm(__classid(TF_personal), &F_personal);
+                 Application->CreateForm(__classid(TF_grade), &F_grade);
+                 Application->CreateForm(__classid(TF_setari), &F_setari);
+                 Application->CreateForm(__classid(TF_nota), &F_nota);
+                 Application->CreateForm(__classid(TF_discipline), &F_discipline);
+                 Application->CreateForm(__classid(TF_optimizare), &F_optimizare);
+                 Application->CreateForm(__classid(TF_stat), &F_stat);
+                 Application->CreateForm(__classid(TF_situatie), &F_situatie);
+                 Application->CreateForm(__classid(TF_raport), &F_raport);
+                 Application->CreateForm(__classid(TF_about), &F_about);
+                 if(mainerr){
+                        Application->Terminate();
+                        Application->Run();
+                        return 0;
+                 }
+
+                 Application->Run();
+        }
+        catch (Exception &exception)
+        {
+                Screen->Cursor=crDefault;
+                Application->ProcessMessages();
+                Application->ShowException(&exception);
+        }
+        catch (...)
+        {
+                 try
+                 {
+                         throw Exception("");
+                 }
+                 catch (Exception &exception)
+                 {
+                         Application->ShowException(&exception);
+                 }
+        }
+        return 0;
+}
+//---------------------------------------------------------------------------
+//---------------------------------------------------------------------------
+#include <vcl.h>
+#pragma hdrstop
+
+#include "stat.h"
+#include "main.h"
+#include "control.h"
+#include "situatie.h"
+//---------------------------------------------------------------------------
+#pragma package(smart_init)
+#pragma resource "*.dfm"
+TF_stat *F_stat;
+int nid,pid,lid;
+TADOQuery *q;
+//---------------------------------------------------------------------------
+__fastcall TF_stat::TF_stat(TComponent* Owner)
+        : TForm(Owner)
+{
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_stat::FormShow(TObject *Sender)
+{
+        nid=pid=-1;
+        p.clear(); tgr.clear();
+        detalii(-1);    detalii2(-1);
+        q = new TADOQuery(NULL);
+        q->Connection=F_main->ADOConnection1;
+
+        tip_post->Clear();
+        q->SQL->Clear();
+        q->SQL->Add("SELECT * FROM grade");
+        q->Open();
+        while(!q->Eof)
+        {
+                tip_post->AddItem(q->FieldByName("grad")->AsString,NULL);
+                t_grade aux;
+                aux.id=q->FieldByName("id")->AsInteger;
+                aux.grad=q->FieldByName("grad")->AsString;
+                tgr.push_back(aux);
+                q->Next();
+        }
+        q->Close();
+        tip_post->ItemIndex=0;
+        q->SQL->Clear();
+        q->SQL->Add("SELECT personal.id, personal.nume, personal.grad, personal.incadrare, personal.titlu,");
+        q->SQL->Add("personal.vechime, personal.titular, personal.plecat, personal.vacant FROM personal ORDER BY personal.id");
+        q->Open();
+        while(!q->Eof)
+        {
+
+                personal aux;
+                aux.id=q->FieldByName("id")->AsInteger;
+                aux.nume=q->FieldByName("nume")->AsString;
+                int poz=find_in_tgr(q->FieldByName("grad")->AsInteger);
+                if(poz!=-1)
+                        aux.grad=tgr[poz].grad;
+                poz=find_in_tgr(q->FieldByName("incadrare")->AsInteger);
+                if(poz!=-1)
+                        aux.incadrare=tgr[poz].grad;
+                aux.titlu=q->FieldByName("titlu")->AsString;
+                aux.vechime=q->FieldByName("vechime")->AsInteger;
+                aux.titular=q->FieldByName("titular")->AsBoolean;
+                aux.plecat=q->FieldByName("plecat")->AsBoolean;
+                aux.vacant=q->FieldByName("vacant")->AsBoolean;
+                p.push_back(aux);
+                ListBox1->AddItem(q->FieldByName("nume")->AsString,NULL);
+                q->Next();
+        }
+
+        n.clear();
+        d->Clear();
+        d->Text="Alegeti disciplina";
+        q->Close();
+        q->SQL->Clear();
+        q->SQL->Add("SELECT nota.id, discipline.cod, nota.an, nota.seria, nota.nr_studenti, nota.nr_gr, nota.nr_sgr, nota.c, nota.s, nota.l, nota.p, nota.xc, nota.xs, nota.xl, nota.xp");
+        q->SQL->Add("FROM nota INNER JOIN discipline ON nota.disciplina = discipline.id");
+        q->Open();
+        while(!q->Eof)
+        {
+                nota aux;
+                aux.id=q->FieldByName("id")->AsInteger;
+                aux.cod=q->FieldByName("cod")->AsString;
+                aux.an=q->FieldByName("an")->AsString;
+                aux.seria=q->FieldByName("seria")->AsString;
+                aux.nr_studenti=q->FieldByName("nr_studenti")->AsInteger;
+                aux.nr_gr=q->FieldByName("nr_gr")->AsInteger;
+                aux.nr_sgr=q->FieldByName("nr_sgr")->AsInteger;
+                aux.c=q->FieldByName("c")->AsInteger;
+                aux.s=q->FieldByName("s")->AsInteger;
+                aux.l=q->FieldByName("l")->AsInteger;
+                aux.p=q->FieldByName("p")->AsInteger;
+                aux.xc=q->FieldByName("xc")->AsInteger;
+                aux.xs=q->FieldByName("xs")->AsInteger;
+                aux.xl=q->FieldByName("xl")->AsInteger;
+                aux.xp=q->FieldByName("xp")->AsInteger;
+                aux.c_free=aux.c_total=aux.c;
+                aux.s_free=aux.s_total=aux.s*aux.nr_gr;
+                aux.l_free=aux.l_total=aux.l*aux.nr_sgr;
+                aux.p_free=aux.p_total=aux.p*aux.nr_gr;
+                n.push_back(aux);
+                d->AddItem(aux.cod+" ("+aux.seria+")",NULL);
+                q->Next();
+        }
+        q->Close();
+        q->SQL->Clear();
+        q->SQL->Add("SELECT id_nota, tip, Sum(nr_gr) AS SumOfnr_gr, Sum(nr_sgr) AS SumOfnr_sgr, Sum(nr_ore) AS SumOfnr_ore FROM stat GROUP BY id_nota, tip");
+        q->Open();
+        while(!q->Eof)
+        {
+                int ii=-1;
+                for(int i=0;i<(int)n.size();i++)
+                        if(n[i].id==q->FieldByName("id_nota")->AsInteger)
+                        {
+                                ii=i; break;
+                        }
+                if(ii!=-1)
+                {
+                        if(q->FieldByName("tip")->AsString=="C")
+                                n[ii].c_free -= q->FieldByName("SumOfnr_ore")->AsInteger;
+                        if(q->FieldByName("tip")->AsString=="S")
+                                n[ii].s_free -= q->FieldByName("SumOfnr_gr")->AsInteger;
+                        if(q->FieldByName("tip")->AsString=="L")
+                                n[ii].l_free -= q->FieldByName("SumOfnr_sgr")->AsInteger;
+                        if(q->FieldByName("tip")->AsString=="P")
+                                n[ii].p_free -= q->FieldByName("SumOfnr_gr")->AsInteger;
+                }
+                q->Next();
+        }
+        q->Close();
+        TStringList *header=new TStringList();
+        header->CommaText="Tip,Disciplina,An/Serie,Grupe,Semigrupe,NrOre,Media,Id";
+        lista->Rows[0]=header;
+        delete header;
+}
+//---------------------------------------------------------------------------
+void TF_stat::detalii(int id)
+{
+        if(id>-1)
+        {
+                Label_t_n->Caption=p[id].titlu+" "+p[id].nume;
+                Label_grad->Caption=p[id].grad;
+                Label_incadrare->Caption=p[id].incadrare;
+                Label_vechime->Caption=IntToStr(p[id].vechime);
+                if(p[id].titular)
+                        Label_titular->Caption="da";
+                else
+                        Label_titular->Caption="nu";
+                if(p[id].plecat)
+                        Label_plecat->Caption="da";
+                else
+                        Label_plecat->Caption="nu";
+                if(p[id].vacant)
+                        Label_vacant->Caption="da";
+                else
+                        Label_vacant->Caption="nu";
+        }
+        else
+        {
+                Label_t_n->Caption="-";
+                Label_grad->Caption="-";
+                Label_incadrare->Caption="-";
+                Label_vechime->Caption="-";
+                Label_titular->Caption="-";
+                Label_plecat->Caption="-";
+                Label_vacant->Caption="-";
+                pid=-1;
+        }
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_stat::ListBox1Click(TObject *Sender)
+{
+        detalii(ListBox1->ItemIndex);
+}
+//---------------------------------------------------------------------------
+void TF_stat::detalii2(int id)
+{
+        if(id>-1)
+        {
+                Label_an_serie->Caption=n[id].an+" / "+n[id].seria;
+                Label_nr_studenti->Caption=IntToStr(n[id].nr_studenti);
+                Label_nr_gr->Caption=IntToStr(n[id].nr_gr);
+                Label_nr_sgr->Caption=IntToStr(n[id].nr_sgr);
+                Label_c->Caption=IntToStr(n[id].c)+"...("+IntToStr(n[id].c_free)+"/"+IntToStr(n[id].c_total)+")";
+                Label_s->Caption=IntToStr(n[id].s)+"...("+IntToStr(n[id].s_free)+"/"+IntToStr(n[id].s_total)+")";
+                Label_l->Caption=IntToStr(n[id].l)+"...("+IntToStr(n[id].l_free)+"/"+IntToStr(n[id].l_total)+")";
+                Label_p->Caption=IntToStr(n[id].p)+"...("+IntToStr(n[id].p_free)+"/"+IntToStr(n[id].p_total)+")";
+                nid=id;
+        }
+        else
+        {
+                Label_an_serie->Caption="-";
+                Label_nr_studenti->Caption="-";
+                Label_nr_gr->Caption="-";
+                Label_nr_sgr->Caption="-";
+                Label_c->Caption="-";
+                Label_s->Caption="-";
+                Label_l->Caption="-";
+                Label_p->Caption="-";
+                nid=-1;
+        }
+        if(t->TabIndex==-1) t->TabIndex=0;
+        tChange(NULL);
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_stat::dChange(TObject *Sender)
+{
+        detalii2(d->ItemIndex);
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_stat::tChange(TObject *Sender)
+{
+        if(nid==-1) return;
+        switch(t->TabIndex)
+        {
+                case 0: Label_ore_free->Caption=IntToStr(n[nid].c_free);
+                        Label_ore_total->Caption=IntToStr(n[nid].c_total);
+                        break;
+                case 1: Label_ore_free->Caption=IntToStr(n[nid].s_free);
+                        Label_ore_total->Caption=IntToStr(n[nid].s_total);
+                        break;
+                case 2: Label_ore_free->Caption=IntToStr(n[nid].l_free);
+                        Label_ore_total->Caption=IntToStr(n[nid].l_total);
+                        break;
+                case 3: Label_ore_free->Caption=IntToStr(n[nid].p_free);
+                        Label_ore_total->Caption=IntToStr(n[nid].p_total);
+                        break;
+        }
+        o->Clear();
+        for(int i=0;i<=StrToInt(Label_ore_free->Caption);i++)
+                o->AddItem(IntToStr(i),NULL);
+        o->ItemIndex=0;                
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_stat::ListBox1DblClick(TObject *Sender)
+{
+        Label_nume->Caption=ListBox1->Items->Strings[ListBox1->ItemIndex];
+        Label_grad2->Caption=Label_grad->Caption;
+        Label_incadrare2->Caption=Label_incadrare->Caption;
+        makecharge(p[ListBox1->ItemIndex].id);
+        makelist(p[ListBox1->ItemIndex].id);
+        pid=ListBox1->ItemIndex;
+}
+//---------------------------------------------------------------------------
+void TF_stat::makecharge(int id)     // id == id_personal
+{
+        Label_incarcare_post->Font->Color=clWindowText;
+        if(id==-1)
+        {
+                Label_incarcare_post->Caption='-';
+                Label_incarcare_post_max->Caption='-';
+        }
+        else
+        {
+                String val;
+                q->SQL->Clear();
+                q->SQL->Add("SELECT personal.plecat, incarcare_posturi.fizic, incarcare_posturi.fizic_plecat");
+                q->SQL->Add("FROM personal INNER JOIN (grade INNER JOIN incarcare_posturi ON grade.id = incarcare_posturi.tip) ");
+                q->SQL->Add("ON personal.grad = grade.id WHERE personal.id="+IntToStr(id));
+                q->Open();
+                if(q->FieldByName("plecat")->AsBoolean)
+                        val=q->FieldByName("fizic_plecat")->AsString;
+                else
+                        val=q->FieldByName("fizic")->AsString;
+                q->Close();
+                Label_incarcare_post_max->Caption=val;
+                q->SQL->Clear();
+                q->SQL->Add("SELECT Sum(stat.media) AS m FROM stat GROUP BY stat.id_personal HAVING stat.id_personal="+IntToStr(id));
+                q->Open();
+                if(!q->Eof)
+                        Label_incarcare_post->Caption=q->FieldByName("m")->AsString;
+                float m=q->FieldByName("m")->AsFloat;
+                q->Close();
+                Label_incarcare_post->Caption=FloatToStr(m);
+                if(m>StrToFloat(val))
+                        Label_incarcare_post->Font->Color=clRed;
+        }
+}
+//---------------------------------------------------------------------------
+void TF_stat::makelist(int id)  // id == id_personal
+{
+        for(int i=lista->RowCount-1;i>0;i--)
+                lista->Rows[i]->Clear();
+        lista->RowCount=1;
+        q->SQL->Clear();
+        q->SQL->Add("SELECT stat.id,stat.tip,discipline.cod,nota.an,nota.seria,stat.nr_gr,stat.nr_sgr,stat.nr_ore,stat.media ");
+        q->SQL->Add("FROM (stat INNER JOIN nota ON stat.id_nota = nota.id) INNER JOIN discipline ON nota.disciplina = discipline.id ");
+        q->SQL->Add("WHERE stat.id_personal="+IntToStr(id));
+        q->Open();
+        while (!q->Eof)
+        {
+                lista->RowCount++;
+                lista->Cells[0][lista->RowCount-1]=q->FieldByName("tip")->AsString;
+                lista->Cells[1][lista->RowCount-1]=q->FieldByName("cod")->AsString;
+                lista->Cells[2][lista->RowCount-1]=q->FieldByName("an")->AsString+" / "+q->FieldByName("seria")->AsString;
+                lista->Cells[3][lista->RowCount-1]=q->FieldByName("nr_gr")->AsString;
+                lista->Cells[4][lista->RowCount-1]=q->FieldByName("nr_sgr")->AsString;
+                lista->Cells[5][lista->RowCount-1]=q->FieldByName("nr_ore")->AsString;
+                lista->Cells[6][lista->RowCount-1]=q->FieldByName("media")->AsString;
+                lista->Cells[7][lista->RowCount-1]=q->FieldByName("id")->AsString;
+                q->Next();
+        }
+        q->Close();
+        if(lista->RowCount==1)
+                lista->RowCount=2;
+        lista->FixedRows=1;
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_stat::BitBtn1Click(TObject *Sender)
+{
+        //ShowMessage(IntToStr(nid));
+        if(pid==-1){ ShowMessage("Selectati un cadru didactic!"); return;}
+        if(nid==-1){ ShowMessage("Selectati o disciplina!"); return;}
+        if(o->ItemIndex<1){ ShowMessage("Selectati nr de ore!"); return;}
+        bool e=false;
+        char tip[]={'C','S','L','P'};
+        int ore=StrToInt(o->Items->Strings[o->ItemIndex]);
+        int nr_ore=0;
+        String conditie=" id_personal="+IntToStr(p[pid].id)+" and id_nota="+IntToStr(n[nid].id)+" and tip='"+tip[t->TabIndex]+"'";
+        q->SQL->Clear();
+        q->SQL->Add("SELECT id,nr_ore FROM stat where "+conditie);
+        q->Open();
+        if(!q->Eof) { e=true; nr_ore=q->FieldByName("nr_ore")->AsInteger; }
+        q->Close();
+        if (!e)
+        {
+                q->SQL->Clear();
+                q->SQL->Add("INSERT INTO stat (id_personal,id_nota,nr_gr,nr_sgr,tip,nr_ore,media) ");
+                q->SQL->Add("VALUES("+IntToStr(p[pid].id)+","+IntToStr(n[nid].id)+",");
+                switch(t->TabIndex)
+                {
+                case 0: q->SQL->Add(IntToStr(n[nid].nr_gr)+","+IntToStr(n[nid].nr_sgr)+",'C',"+IntToStr(ore)+",'");
+                        q->SQL->Add(FloatToStr(ore/2.0*n[nid].xc)+"')");
+                        n[nid].c_free-=ore;
+                        break;
+                case 1: q->SQL->Add(IntToStr(ore)+",0,'S',"+IntToStr(ore)+",'");
+                        q->SQL->Add(FloatToStr(ore/2.0*n[nid].xs)+"')");
+                        n[nid].s_free-=ore;
+                        break;
+                case 2: q->SQL->Add("0,"+IntToStr(ore)+",'L',"+IntToStr(ore)+",'");
+                        q->SQL->Add(FloatToStr(ore/2.0*n[nid].xl)+"')");
+                        n[nid].l_free-=ore;
+                        break;
+                case 3: q->SQL->Add(IntToStr(ore)+",0,'P',"+IntToStr(ore)+",'");
+                        q->SQL->Add(FloatToStr(ore/2.0*n[nid].xp)+"')");
+                        n[nid].p_free-=ore;
+                        break;
+                }
+                q->ExecSQL();
+        }
+        else
+        {
+                q->SQL->Clear();
+                q->SQL->Add("UPDATE stat set ");
+                switch(t->TabIndex)
+                {
+                case 0: q->SQL->Add("nr_ore=nr_ore+"+IntToStr(ore)+", media='"+FloatToStr((ore+nr_ore)/2.0*n[nid].xc));
+                        n[nid].c_free-=ore;
+                        break;
+                case 1: q->SQL->Add("nr_gr=nr_gr+"+IntToStr(ore)+", nr_ore=nr_ore+"+IntToStr(ore)+",media='"+FloatToStr((ore+nr_ore)/2.0*n[nid].xs));
+                        n[nid].s_free-=ore;
+                        break;
+                case 2: q->SQL->Add("nr_sgr=nr_sgr+"+IntToStr(ore)+", nr_ore=nr_ore+"+IntToStr(ore)+",media='"+FloatToStr((ore+nr_ore)/2.0*n[nid].xl));
+                        n[nid].l_free-=ore;
+                        break;
+                case 3: q->SQL->Add("nr_gr=nr_gr+"+IntToStr(ore)+", nr_ore=nr_ore+"+IntToStr(ore)+",media='"+FloatToStr((ore+nr_ore)/2.0*n[nid].xp));
+                        n[nid].p_free-=ore;
+                        break;
+                }
+                q->SQL->Add("' where "+conditie);
+                q->ExecSQL();
+        }
+        makecharge(p[pid].id);
+        makelist(p[pid].id);
+        tChange(NULL);
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_stat::listaSelectCell(TObject *Sender, int ACol,
+      int ARow, bool &CanSelect)
+{
+        try{
+                lid=StrToInt(lista->Cells[7][ARow]);
+        }catch(...){ lid=-1;}
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_stat::BitBtn2Click(TObject *Sender)
+{
+        if(lid==-1) return;
+        q->SQL->Clear();
+        q->SQL->Add("select * from stat where id="+IntToStr(lid));
+        q->Open();
+        if(!q->Eof)
+        {
+                int ii=-1;
+                for(int i=0;i<(int)n.size();i++)
+                        if(n[i].id==q->FieldByName("id_nota")->AsInteger)
+                        {
+                                ii=i; break;
+                        }
+                if(q->FieldByName("tip")->AsString=="C")
+                        n[ii].c_free += q->FieldByName("nr_ore")->AsInteger;
+                if(q->FieldByName("tip")->AsString=="S")
+                        n[ii].s_free += q->FieldByName("nr_ore")->AsInteger;
+                if(q->FieldByName("tip")->AsString=="L")
+                        n[ii].l_free += q->FieldByName("nr_ore")->AsInteger;
+                if(q->FieldByName("tip")->AsString=="P")
+                        n[ii].p_free += q->FieldByName("nr_ore")->AsInteger;
+        }
+        q->SQL->Clear();
+        q->SQL->Add("delete from stat where id="+IntToStr(lid));
+        q->ExecSQL();
+        makecharge(p[pid].id);
+        makelist(p[pid].id);
+        tChange(NULL);
+}
+//---------------------------------------------------------------------------
+int TF_stat::find_in_tgr(int id)
+{
+        for (int i=0;i<(int)tgr.size();i++)
+                if(tgr[i].id==id)
+                        return i;
+        return -1;
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_stat::BitBtn3Click(TObject *Sender)
+{
+        String s=IntToStr(tgr[tip_post->ItemIndex].id);
+        String nume=InputBox("Introduceti numele pt postul vacant","","Vacant");
+        q->SQL->Clear();
+        q->SQL->Add("INSERT INTO personal (nume,grad,incadrare,titular,vacant) VALUES ('"+nume+"',"+s+","+s+",0,-1)");
+        q->ExecSQL();
+        q->SQL->Clear();
+        q->SQL->Add("SELECT Max(personal.id) as m FROM personal");
+        q->Open();
+        personal aux;
+        aux.id=q->FieldByName("m")->AsInteger;
+        aux.nume=nume;
+        aux.grad=tgr[tip_post->ItemIndex].grad;
+        aux.incadrare=aux.grad;
+        aux.titlu="";
+        aux.vechime=0;
+        aux.titular=0;
+        aux.plecat=0;
+        aux.vacant=-1;
+        p.push_back(aux);
+        ListBox1->AddItem(nume,NULL);
+        q->Close();
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_stat::BitBtn4Click(TObject *Sender)
+{
+        F_situatie->ShowModal();
+}
+//---------------------------------------------------------------------------
+//---------------------------------------------------------------------------
+#include <vcl.h>
+#pragma hdrstop
+#include "discipline.h"
+#include "main.h"
+//---------------------------------------------------------------------------
+#pragma package(smart_init)
+#pragma resource "*.dfm"
+TF_discipline *F_discipline;
+//---------------------------------------------------------------------------
+__fastcall TF_discipline::TF_discipline(TComponent* Owner)
+        : TForm(Owner)
+{
+}
+//---------------------------------------------------------------------------
+
+void __fastcall TF_discipline::FormShow(TObject *Sender)
+{
+        ADOTable1->Open();        
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_discipline::FormClose(TObject *Sender,
+      TCloseAction &Action)
+{
+        ADOTable1->Close();
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_discipline::Button1Click(TObject *Sender)
+{
+        Close();
+}
+//---------------------------------------------------------------------------
+
+//---------------------------------------------------------------------------
+#include <vcl.h>
+#pragma hdrstop
+
+#include "grade.h"
+#include "main.h"
+//---------------------------------------------------------------------------
+#pragma package(smart_init)
+#pragma resource "*.dfm"
+TF_grade *F_grade;
+//---------------------------------------------------------------------------
+__fastcall TF_grade::TF_grade(TComponent* Owner)
+        : TForm(Owner)
+{
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_grade::FormShow(TObject *Sender)
+{
+        ADOTable1->Open();
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_grade::FormClose(TObject *Sender, TCloseAction &Action)
+{
+        ADOTable1->Close();        
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_grade::Button1Click(TObject *Sender)
+{
+        Close();        
+}
+//---------------------------------------------------------------------------
+
+//---------------------------------------------------------------------------
+#include <vcl.h>
+#pragma hdrstop
+
+#include "personal.h"
+#include "main.h"
+//---------------------------------------------------------------------------
+#pragma package(smart_init)
+#pragma resource "*.dfm"
+TF_personal *F_personal;
+//---------------------------------------------------------------------------
+__fastcall TF_personal::TF_personal(TComponent* Owner)
+        : TForm(Owner)
+{
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_personal::FormShow(TObject *Sender)
+{
+        ADOTable1->Open();
+        tgr.clear();
+        TADOQuery *q=new TADOQuery(NULL);
+        q->Connection=F_main->ADOConnection1;
+        q->SQL->Clear();
+        q->SQL->Add("SELECT * FROM grade");
+        q->Open();
+        while(!q->Eof)
+        {
+                g->AddItem(q->FieldByName("grad")->AsString,NULL);
+                g2->AddItem(q->FieldByName("grad")->AsString,NULL);
+                tgr.push_back(q->FieldByName("id")->AsInteger);
+                q->Next();
+        }
+        q->Close();
+        g->ItemIndex=0;
+        g2->ItemIndex=0;
+        delete q;
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_personal::FormClose(TObject *Sender,
+      TCloseAction &Action)
+{
+        ADOTable1->Close();        
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_personal::gChange(TObject *Sender)
+{
+        if(DBEdit2->Text!=IntToStr(tgr[g->ItemIndex]))
+                DBEdit2->Text=IntToStr(tgr[g->ItemIndex]);
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_personal::g2Change(TObject *Sender)
+{
+        if(DBEdit3->Text!=IntToStr(tgr[g2->ItemIndex]))
+                DBEdit3->Text=IntToStr(tgr[g2->ItemIndex]);
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_personal::DBEdit2Change(TObject *Sender)
+{
+        if(DBEdit2->Text=="" || tgr.size()==0) return;
+        int val=-1;
+        try{
+                val=DBEdit2->Text.ToInt();
+        }catch(...){};
+        if(val!=tgr[g->ItemIndex])
+        {
+                if(val==-1) {g->ItemIndex=-1;return;}
+                int i;
+                for (i=0;i<(int)tgr.size();i++)
+                        if(tgr[i]==val) break;
+                if(i!=(int)tgr.size())
+                        g->ItemIndex=i;
+                else
+                        g->ItemIndex=-1;
+        }
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_personal::DBEdit3Change(TObject *Sender)
+{
+        if(DBEdit3->Text=="" || tgr.size()==0) return;
+        int val=-1;
+        try{
+                val=DBEdit3->Text.ToInt();
+        }catch(...){};
+        if(val!=tgr[g2->ItemIndex])
+        {
+                if(val==-1) {g2->ItemIndex=-1;return;}
+                int i;
+                for (i=0;i<(int)tgr.size();i++)
+                        if(tgr[i]==val) break;
+                if(i!=(int)tgr.size())
+                        g2->ItemIndex=i;
+                else
+                        g2->ItemIndex=-1;
+        }
+}
+//---------------------------------------------------------------------------
+
+//---------------------------------------------------------------------------
+#include <vcl.h>
+#pragma hdrstop
+
+#include "nota.h"
+#include "main.h"
+//---------------------------------------------------------------------------
+#pragma package(smart_init)
+#pragma resource "*.dfm"
+TF_nota *F_nota;
+bool modificat;
+//---------------------------------------------------------------------------
+__fastcall TF_nota::TF_nota(TComponent* Owner)
+        : TForm(Owner)
+{
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_nota::FormShow(TObject *Sender)
+{
+        ADOTable1->Open();
+        modificat=false;
+        d->Clear(); di.clear();
+        d->Text="Alegeti disciplina";
+        TADOQuery *q = new TADOQuery(NULL);
+        q->Connection=F_main->ADOConnection1;
+        q->SQL->Add("SELECT * FROM discipline");
+        q->Open();
+        while(!q->Eof)
+        {
+                d->AddItem(q->FieldByName("disciplina")->AsString,NULL);
+                di.push_back(q->FieldByName("id")->AsInteger);
+                q->Next();
+        }
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_nota::dChange(TObject *Sender)
+{
+        if(DBEdit1->Text!=IntToStr(di[d->ItemIndex]))
+                DBEdit1->Text=IntToStr(di[d->ItemIndex]);
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_nota::DBEdit1Change(TObject *Sender)
+{
+        if(DBEdit1->Text=="" || di.size()==0) return;
+        int val=-1;
+        try{
+                val=DBEdit1->Text.ToInt();
+        }catch(...){};
+        if(val!=di[d->ItemIndex])
+        {
+                if(val==-1) {d->ItemIndex=-1;return;}
+                int i;
+                for (i=0;i<(int)di.size();i++)
+                        if(di[i]==val) break;
+                if(i!=(int)di.size())
+                        d->ItemIndex=i;
+                else
+                        d->ItemIndex=-1;
+        }
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_nota::FormClose(TObject *Sender, TCloseAction &Action)
+{
+        if(modificat)
+        {
+                TADOQuery *q = new TADOQuery(NULL);
+                q->Connection=F_main->ADOConnection1;
+                q->SQL->Clear();
+                q->SQL->Add("select Sum(nr_ore_cc) as total from nota");
+                q->Open();
+                int total=q->FieldByName("total")->AsInteger;
+                q->Close();
+                q->SQL->Clear();
+                q->SQL->Add("update config set config.value='"+IntToStr(total)+"' where config.key like 'nr_ore_calculate'");
+                q->ExecSQL();
+                q->SQL->Clear();
+                q->SQL->Add("update config set config.value='0' where config.key like 'optimizat'");
+                q->ExecSQL();
+                delete q;
+        }
+        ADOTable1->Close();
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_nota::ADOTable1AfterPost(TDataSet *DataSet)
+{
+        modificat=true;
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_nota::BitBtn1Click(TObject *Sender)
+{
+        int total=-1;
+        try{
+                total=(StrToInt(DBEdit8->Text)*StrToFloat(DBEdit15->Text)+
+                        StrToInt(DBEdit9->Text)*StrToFloat(DBEdit16->Text)*StrToInt(DBEdit5->Text)+
+                        StrToInt(DBEdit10->Text)*StrToFloat(DBEdit17->Text)*StrToInt(DBEdit6->Text)+
+                        StrToInt(DBEdit11->Text)*StrToFloat(DBEdit18->Text)*StrToInt(DBEdit5->Text))*14;
+        }catch(...){}
+        if(total<0) { ShowMessage("Nu am putut face calculul!"); return; }
+        DBNavigator1->BtnClick(nbEdit);
+        DBEdit13->Text=IntToStr(total);
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_nota::Button1Click(TObject *Sender)
+{
+        Close();
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_nota::DBNavigator1Click(TObject *Sender,
+      TNavigateBtn Button)
+{
+        if(Button==nbInsert)
+        {
+                DBEdit15->Text="2";
+                DBEdit16->Text="1";
+                DBEdit17->Text="1";
+                DBEdit18->Text="1";
+                d->ItemIndex=-1;
+                d->Text="Alegeti disciplina";         
+        }        
+}
+//---------------------------------------------------------------------------
+
+//---------------------------------------------------------------------------
+#include <vcl.h>
+#pragma hdrstop
+
+#include "setari.h"
+#include "main.h"
+#include "grade.h"
+//---------------------------------------------------------------------------
+#pragma package(smart_init)
+#pragma resource "*.dfm"
+TF_setari *F_setari;
+//---------------------------------------------------------------------------
+__fastcall TF_setari::TF_setari(TComponent* Owner)
+        : TForm(Owner)
+{
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_setari::FormShow(TObject *Sender)
+{
+        ADOTable1->Open();
+        ADOTable2->Open();        
+}
+//---------------------------------------------------------------------------
+void TF_setari::actualizeaza()
+{
+        TADOQuery *q=new TADOQuery(NULL);
+        TADOQuery *q1=new TADOQuery(NULL);
+        q->Connection=F_main->ADOConnection1;
+        q1->Connection=F_main->ADOConnection1;
+        q->SQL->Add("SELECT id FROM grade");
+        q->Open();
+        while (!q->Eof)
+        {
+                bool update=false;
+                String fizic, fizic_plecat, transformat,vacant;
+                q1->SQL->Clear();
+                q1->SQL->Add("SELECT * FROM distributie_posturi WHERE tip="+q->FieldByName("id")->AsString);
+                q1->Open();
+                if(!q1->Eof) update=true;
+                q1->Close();
+
+                // fizic
+                q1->SQL->Clear();
+                q1->SQL->Add("SELECT Count(id) AS nr FROM personal WHERE grad="
+                                +q->FieldByName("id")->AsString+" AND incadrare="+q->FieldByName("id")->AsString
+                                +" AND plecat=0");
+                q1->Open();
+                fizic=q1->FieldByName("nr")->AsString;
+                q1->Close();
+                // transformat
+                q1->SQL->Clear();
+                q1->SQL->Add("SELECT Count(id) AS nr FROM personal WHERE grad="
+                                +q->FieldByName("id")->AsString+" AND incadrare<>"+q->FieldByName("id")->AsString
+                                +" AND plecat=0");
+                q1->Open();
+                transformat=q1->FieldByName("nr")->AsString;
+                q1->Close();
+                // fizic_plecat
+                q1->SQL->Clear();
+                q1->SQL->Add("SELECT Count(id) AS nr FROM personal WHERE grad="
+                                +q->FieldByName("id")->AsString+" AND plecat=-1");
+                q1->Open();
+                fizic_plecat=q1->FieldByName("nr")->AsString;
+                q1->Close();
+                // vacant
+                q1->SQL->Clear();
+                q1->SQL->Add("SELECT Count(id) AS nr FROM personal WHERE grad="
+                                +q->FieldByName("id")->AsString+" AND vacant=-1");
+                q1->Open();
+                vacant=q1->FieldByName("nr")->AsString;
+                q1->Close();
+
+                q1->SQL->Clear();
+                if(update)
+                        q1->SQL->Add("UPDATE distributie_posturi SET fizic="+fizic+", fizic_plecat="+fizic_plecat
+                                +", transformat="+transformat+", vacant="+vacant+" WHERE tip="
+                                +q->FieldByName("id")->AsString);
+                else
+                        q1->SQL->Add("INSERT INTO distributie_posturi (tip,fizic,fizic_plecat,transformat,vacant) VALUES ("+
+                                        q->FieldByName("id")->AsString+","+fizic+","+fizic_plecat+","+transformat+","+vacant+")");
+                q1->ExecSQL();
+
+                q->Next();
+        }
+        q->Close();
+        delete q1;
+        delete q;
+        ADOTable2->Requery();
+        ADOTable2->Refresh();
+        ShowMessage("Actualizarea s-a incheiat cu succes!");
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_setari::FormClose(TObject *Sender, TCloseAction &Action)
+{
+        ADOTable1->Close();
+        ADOTable2->Close();
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_setari::BitBtn2Click(TObject *Sender)
+{
+        F_grade->ShowModal();
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_setari::BitBtn1Click(TObject *Sender)
+{
+        actualizeaza();        
+}
+//---------------------------------------------------------------------------
+
+//---------------------------------------------------------------------------
+#include <vcl.h>
+#pragma hdrstop
+
+#include "raport.h"
+#include "main.h"
+//---------------------------------------------------------------------------
+#pragma package(smart_init)
+#pragma resource "*.dfm"
+TF_raport *F_raport;
+//---------------------------------------------------------------------------
+__fastcall TF_raport::TF_raport(TComponent* Owner)
+        : TForm(Owner)
+{
+}
+//---------------------------------------------------------------------------
+//---------------------------------------------------------------------------
+#include <vcl.h>
+#include <math.h>
+#pragma hdrstop
+
+#include "optimizare.h"
+#include "main.h"
+#include "eval.h"
+//---------------------------------------------------------------------------
+#pragma package(smart_init)
+#pragma resource "*.dfm"
+TF_optimizare *F_optimizare;
+//---------------------------------------------------------------------------
+__fastcall TF_optimizare::TF_optimizare(TComponent* Owner)
+        : TForm(Owner)
+{
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_optimizare::FormShow(TObject *Sender)
+{
+        Randomize();
+        beta=1;
+        nr_iteratii=100;
+        MaxF=100;
+        error_restrictii=false;
+        Edit1->Text="";
+        q->SQL->Clear();
+        q->SQL->Add("select * from config");
+        q->Open();
+        while(!q->Eof)
+        {
+                ((TLabel*)FindComponent("Label_"+q->FieldByName("key")->AsString))->Caption=q->FieldByName("value")->AsString;
+                ((TEdit*)FindComponent("Edit_"+q->FieldByName("key")->AsString))->Text=q->FieldByName("value")->AsString;
+                q->Next();
+        }
+        q->Close();
+        setvalue(&n,Edit_var_explicite->Text);
+        setvalue(&m,Edit_var_implicite->Text);
+        setvalue(&nr_iteratii,Edit_nr_iteratii->Text);
+        setvalue(&MaxF,Edit_max_f->Text);
+        sg_restrictii->ColWidths[0]=20;
+        sg_restrictii->ColWidths[2]=30;
+        k=n+m;
+        make_function();
+        make_restrictii(k);
+        make_var_implicite(m);
+        make_complex_initial();
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_optimizare::BitBtn1Click(TObject *Sender)
+{
+        int F0,Fk,Fk1,i=0,j,it=0;
+        bool verifica,iesire=false;
+        check_restrictii_explicite();   // pas 2
+        if(error_restrictii)
+        {
+                ShowMessage("Verificati restrictiile! Asigurati-va ca G <= H !");
+                return;
+        }
+        do{
+                verifica=check_restrictii_implicite();   // pas 3
+                i++;
+        }while(!verifica && i<nr_iteratii);
+        if(i==nr_iteratii)
+        {
+                ShowMessage("Nu exista solutie!"); return;
+        }
+        if(error_restrictii)
+        {
+                ShowMessage("Verificati restrictiile! Asigurati-va ca G <= H !");
+                return;
+        }
+        F0=evalF(f);
+        Fk1=F0;
+        salveaza_solutia(F0);
+        if(F_value<0)
+                F_value=1e10;
+
+        if(F_value>MaxF)
+           do{
+                Fk=Fk1;
+                get_Xj();               // gasesc vf cel mai defavorabil
+                get_xc();               // gasesc centroidul pt el
+                int poz=iXj;            // retin vf cel mai defavorabil
+                x[poz]=xc-Xj+xc;        // x reflectat
+                get_Xj();
+                if(poz==iXj)
+                        x[poz]=(x[poz]-xc)/2+xc;    // x contractat
+                check_restrictii_explicite();
+                j=0;
+                do{
+                        verifica=check_restrictii_implicite();
+                        j++;
+                }while(!verifica && j<nr_iteratii);
+                Fk1=evalF(f);
+                it++;
+                if(Fk1<F_value && Fk1>=0)
+                        salveaza_solutia(Fk1);
+                if(abs(Fk1-Fk)<beta || j==nr_iteratii || it==10 || F_value<MaxF || error_restrictii)
+                        iesire=true;
+           }while(!iesire);
+        if(error_restrictii)
+        {
+                ShowMessage("Verificati restrictiile! Asigurati-va ca G <= H !");
+                return;
+        }           
+        String msg;
+        if(abs(Fk1-Fk)<beta)
+                msg="Optimizarea s-a incheiat - criteriul de convergenta a fost indeplinit!";
+        else
+        if(j==nr_iteratii || it==nr_iteratii )
+                msg="Optimizarea s-a incheiat - nr max de iteratii a fost atins!";
+        else
+        if(F_value<MaxF)
+                msg="Optimizarea s-a incheiat cu succes!";
+        else
+                msg="Nu exista solutie optima!";
+        if(F_value>F0) F_value=F0;
+        afiseaza_solutia();
+        ShowMessage(msg);
+}
+//---------------------------------------------------------------------------
+void TF_optimizare::setvalue(int *a, String b)
+{
+        try{
+                *a=b.ToInt();
+        }catch(...){*a=0;}
+}
+//---------------------------------------------------------------------------
+int TF_optimizare::eval(String expr)
+{
+        double result=-1;
+        int err;
+        // se comenteaza try la debug
+/*
+        try{
+                result=expr.ToInt();
+        }catch(...){}
+        if(result!=-1)
+                return result;
+*/        
+        for(int i=k;i>0,expr.Pos("x");i--)
+                expr=StringReplace(expr,"x"+IntToStr(i),IntToStr(x[i]),TReplaceFlags() << rfReplaceAll);
+        err = ExpressionEvaluator::calculateDouble(expr.c_str(), result);
+        if (err != ExpressionEvaluator::eval_ok)
+                return 0;
+        else
+                return round(result);
+}
+//---------------------------------------------------------------------------
+int TF_optimizare::evalF(String expr, int index)
+{
+        double result=-1;
+        int err;
+        for(int i=n;i>0,expr.Pos("x");i--)
+                if(i==index || index==-1)
+                        expr=StringReplace(expr,"x"+IntToStr(i),IntToStr(x[i]),TReplaceFlags() << rfReplaceAll);
+                else
+                        expr=StringReplace(expr,"x"+IntToStr(i),"0",TReplaceFlags() << rfReplaceAll);
+        err = ExpressionEvaluator::calculateDouble(expr.c_str(), result);
+        if (err != ExpressionEvaluator::eval_ok)
+                return 0;
+        else
+                return (result);
+}
+//---------------------------------------------------------------------------
+void TF_optimizare::eval_restrictii()
+{
+        error_restrictii=false;
+        for(int i=1;i<k;i++)
+        {
+                G[i]=eval(sg_restrictii->Cells[1][i]);
+                H[i]=eval(sg_restrictii->Cells[3][i]);
+                if(G[i]>H[i]) error_restrictii=true;
+        }
+}
+//---------------------------------------------------------------------------
+int TF_optimizare::round(double a)
+{
+        return floor(a+0.5);
+}
+//---------------------------------------------------------------------------
+void TF_optimizare::make_function()
+{
+        q->SQL->Clear();
+        q->SQL->Add("select config.value from config where config.key like 'f'");
+        q->Open();
+        if(!q->Eof)
+                functia->Text=q->FieldByName("value")->AsString;
+        f=functia->Text;
+        q->Close();
+        q->SQL->Clear();
+        q->SQL->Add("SELECT Min(incarcare_posturi.fizic) AS MinOffizic, Min(incarcare_posturi.fizic_plecat) AS MinOffizic_plecat,");
+        q->SQL->Add(" Min(incarcare_posturi.vacant) AS MinOfvacant FROM incarcare_posturi");
+        q->Open();
+        if(!q->Eof)
+        {
+                incarcare_min=q->FieldByName("MinOffizic")->AsInteger;
+                if(incarcare_min>q->FieldByName("MinOffizic_plecat")->AsInteger)
+                        incarcare_min=q->FieldByName("MinOffizic_plecat")->AsInteger;
+                if(incarcare_min>q->FieldByName("MinOfvacant")->AsInteger)
+                        incarcare_min=q->FieldByName("MinOfvacant")->AsInteger;
+        }
+        q->Close();
+        q->SQL->Clear();
+        q->SQL->Add("SELECT Max(incarcare_posturi.fizic) AS MaxOffizic1, ");
+        q->SQL->Add("Max(incarcare_posturi.fizic_plecat) AS MaxOffizic_plecat,");
+        q->SQL->Add(" Max(incarcare_posturi.vacant) AS MaxOfvacant FROM incarcare_posturi");
+        q->Open();
+        if(!q->Eof)
+        {
+                incarcare_max=q->FieldByName("MaxOffizic1")->AsInteger;
+                if(incarcare_max<q->FieldByName("MaxOffizic_plecat")->AsInteger)
+                        incarcare_max=q->FieldByName("MaxOffizic_plecat")->AsInteger;
+                if(incarcare_max<q->FieldByName("MaxOfvacant")->AsInteger)
+                        incarcare_max=q->FieldByName("MaxOfvacant")->AsInteger;
+        }
+        q->Close();
+        if(f==NULL || f=="") create_function();
+}
+//---------------------------------------------------------------------------
+void TF_optimizare::create_function()
+{
+        vector<post> p;
+        int dif=0,mul=0;
+        String s="";
+        f="";
+        
+        s+="SELECT incarcare_posturi.tip, incarcare_posturi.fizic AS i_f, incarcare_posturi.fizic_plecat AS i_fp, ";
+        s+="incarcare_posturi.vacant AS i_v, distributie_posturi.fizic AS d_f, distributie_posturi.fizic_plecat AS d_fp, ";
+        s+="distributie_posturi.transformat AS d_t, distributie_posturi.vacant AS d_v ";
+        s+="FROM distributie_posturi INNER JOIN incarcare_posturi ON distributie_posturi.tip = incarcare_posturi.tip";
+        q->SQL->Clear();
+        q->SQL->Add(s);
+        q->Open();
+        while (!q->Eof)
+        {
+                post aux;
+                aux.incarcare.fizic=q->FieldByName("i_f")->AsInteger;
+                aux.incarcare.fizic_plecat=q->FieldByName("i_fp")->AsInteger;
+                aux.incarcare.vacant=q->FieldByName("i_v")->AsInteger;
+                aux.incarcare.transformat=0;
+                aux.distributie.fizic=q->FieldByName("d_f")->AsInteger;
+                aux.distributie.fizic_plecat=q->FieldByName("d_fp")->AsInteger;
+                aux.distributie.vacant=q->FieldByName("d_v")->AsInteger;
+                aux.distributie.transformat=q->FieldByName("d_t")->AsInteger;
+                p.push_back(aux);
+                q->Next();
+        }
+        q->Close();
+        for(int i=0;i<n;i++)
+        {
+                if(i>0) f+="+";
+                f+="x"+IntToStr(i+1)+"*"+p[i].incarcare.vacant;
+                dif=p[i].incarcare.fizic - p[i].incarcare.vacant;
+                if(p[i].distributie.fizic && dif)
+                        mul+=dif*p[i].distributie.fizic;
+                dif=p[i].incarcare.fizic_plecat - p[i].incarcare.vacant;
+                if(p[i].distributie.fizic_plecat && dif)
+                        mul+=dif*p[i].distributie.fizic_plecat;
+                if(i<n-1)
+                        dif=p[i+1].incarcare.fizic - p[i].incarcare.vacant;
+                else
+                        dif=0;
+                if(p[i].distributie.transformat && dif)
+                        mul+=dif*p[i].distributie.transformat;
+        }
+        mul-=Label_nr_ore_calculate->Caption.ToInt()/14;
+        if(mul>0) f+="+";
+        f+=IntToStr(mul);
+        functia->Text=f;
+        incarcare_min=p[0].incarcare.fizic;
+        incarcare_max=p[n-1].incarcare.vacant;
+}
+//---------------------------------------------------------------------------
+void TF_optimizare::make_restrictii(int nr)
+{
+        for(int i=sg_restrictii->RowCount-1;i>0;i--)
+                sg_restrictii->Rows[i]->Clear();
+        sg_restrictii->RowCount=nr+1;
+        for(int i=1;i<=nr;i++)
+        {
+                sg_restrictii->Cells[0][i]=IntToStr(i);
+                q->SQL->Clear();
+                q->SQL->Add("select config.value from config where config.key like 'g"+IntToStr(i)+"'");
+                q->Open();
+                if(!q->Eof)
+                        sg_restrictii->Cells[1][i]=q->FieldByName("value")->AsString;
+                q->Close();
+                sg_restrictii->Cells[2][i]="x"+IntToStr(i);
+                q->SQL->Clear();
+                q->SQL->Add("select config.value from config where config.key like 'h"+IntToStr(i)+"'");
+                q->Open();
+                if(!q->Eof)
+                        sg_restrictii->Cells[3][i]=q->FieldByName("value")->AsString;
+                q->Close();
+        }
+}
+//---------------------------------------------------------------------------
+void TF_optimizare::make_var_implicite(int nr)
+{
+        for(int i=sg_var_implicite->RowCount-1;i>0;i--)
+                sg_var_implicite->Rows[i]->Clear();
+        sg_var_implicite->RowCount=nr+1;
+        for(int i=n+1;i<=n+nr;i++)
+        {
+                sg_var_implicite->Cells[0][i-n]="x"+IntToStr(i);
+                q->SQL->Clear();
+                q->SQL->Add("select config.value from config where config.key like 'x"+IntToStr(i)+"'");
+                q->Open();
+                if(!q->Eof)
+                {
+                        sg_var_implicite->Cells[1][i-n]=q->FieldByName("value")->AsString;
+                }
+                q->Close();
+        }
+}
+//---------------------------------------------------------------------------
+void TF_optimizare::make_complex_initial()
+{
+        for(int i=sg_complex_initial->RowCount-1;i>0;i--)
+                sg_complex_initial->Rows[i]->Clear();
+        for(int i=sg_solutie->RowCount-1;i>0;i--)
+                sg_solutie->Rows[i]->Clear();
+        sg_complex_initial->RowCount=n+1;
+        sg_solutie->RowCount=n+1;
+        for (int i=1;i<=n;i++)
+        {
+                sg_complex_initial->Cells[0][i]="x"+IntToStr(i);
+                sg_solutie->Cells[0][i]="x"+IntToStr(i);
+        }
+        set_initial();
+        set_vectors();
+}
+//---------------------------------------------------------------------------
+void TF_optimizare::set_initial()
+{
+        int nr=Label_nr_ore_calculate->Caption.ToInt()/14;
+        int min=nr/incarcare_max;
+        int max=nr/incarcare_min;
+        sg_restrictii->Cells[1][k]=IntToStr(min);
+        sg_restrictii->Cells[3][k]=IntToStr(max);
+        x.clear();G.clear(); H.clear();
+        for(int i=0;i<k;i++)
+        {
+                x.push_back(0); G.push_back(0); H.push_back(0);
+        }
+        x.push_back((max+min)/2);
+        G.push_back(min);
+        H.push_back(max);
+}
+//---------------------------------------------------------------------------
+void TF_optimizare::set_vectors()
+{
+        int suma=0;
+        for(int j=1;j<=n;j++)
+        {
+                double rj=random(1000+j*100)/(1000.0+j*100);
+                x[j]=round((G[k]+rj*(double)(H[k]-G[k]))/(double)n);
+                if(x[k]-suma < x[j] || j==n)
+                        x[j]=x[k]-suma;
+                suma+=x[j];
+                sg_complex_initial->Cells[1][j]=x[j];
+        }
+        set_var_implicite();
+        eval_restrictii();  //seteaza vectorii G si H
+        //check_restrictii_explicite();
+}
+//---------------------------------------------------------------------------
+void TF_optimizare::set_var_implicite()
+{
+        for (int i=n+1;i<=k;i++)
+                x[i]=eval(sg_var_implicite->Cells[1][i-n]);
+}
+//---------------------------------------------------------------------------
+void TF_optimizare::check_restrictii_explicite()
+{
+
+        if(error_restrictii)
+        {
+                eval_restrictii(); 
+                if(error_restrictii) return;
+        }
+        bool ok=true;
+        for (int i=1;i<=n;i++)
+        {
+                if(x[i]<G[i] || x[i]>H[i])
+                {
+                        if (x[i]<G[i])
+                                x[i]=(H[i]+x[i])/2;
+                        else
+                                x[i]=(x[i]+G[i])/2;
+                        //sg_complex_initial->Cells[1][i]=x[i];
+                        ok=false; break;
+                }
+        }
+        if(!ok)
+        {
+                set_var_implicite();            //recalculez var implicite
+                eval_restrictii();              //seteaza vectorii G si H
+                check_restrictii_explicite();
+        }
+}
+//---------------------------------------------------------------------------
+void TF_optimizare::get_Xj()
+{
+        int val=evalF(f,1);
+        iXj=1;
+        for (int i=2;i<=k;i++)
+        {
+                int aux=evalF(f,i);
+                if(aux>val)
+                {
+                        val=aux; iXj=i;
+                }
+        }
+        Xj=x[iXj];
+}
+//---------------------------------------------------------------------------
+void TF_optimizare::get_xc()
+{
+        int val=0;
+        for (int j=1;j<=n;j++)
+                val+=x[j]-Xj;
+        xc=val/(float)(k-2)+Xj;
+}
+//---------------------------------------------------------------------------
+bool TF_optimizare::check_restrictii_implicite()
+{
+        if(error_restrictii)
+        {
+                eval_restrictii(); 
+                if(error_restrictii) return false;
+        }
+        bool ok=true;
+        int i,dif,id;     
+        for (i=n+1;i<=k;i++)
+        {
+                if(x[i]<G[i] || x[i]>H[i])
+                {
+                        ok=false; break;
+                }
+        }
+        if(!ok)
+        {
+                Xj=x[i];                //setez val pct defavorabil
+                get_xc();               //setez val pct centroid
+                x[i]=round((Xj-xc)/2.0+xc);
+                find_var_explicite(i);
+                dif=Xj-x[i];
+                if(dif>0 && Xj<G[i])    // scade in loc sa creasca
+                {
+                        x[i]+=2*dif;
+                        dif*=-1;
+                }
+                if(dif<0 && Xj>H[i])    // creste in loc sa scada
+                {
+                        x[i]-=2*dif;
+                        dif*=-1;
+                }
+
+                if(dif==0)              //adica val x[i] nu s-a modficat
+                {
+                        if(x[i]<G[i])
+                                x[i]=G[i];
+                        else
+                                x[i]=H[i];
+                        dif=Xj-x[i];
+                }
+                if(dif>0)               //adica val x[i] a scazut
+                        for(int j=1;j<=dif;j++)
+                        {
+                                do{
+                                        id=random(ve.size());
+                                }while(x[ve[id]]<1);
+                                x[ve[id]]--;
+                        }
+                else if(dif<0)          //adica val x[i] a crescut
+                         for(int j=1;j<=(-1)*dif;j++)
+                        {
+                                id=random(ve.size());
+                                x[ve[id]]++;
+                        }
+                // trebuie sa refac tot vectorul x
+                set_var_implicite();
+                eval_restrictii();  //seteaza vectorii G si H
+                check_restrictii_explicite();
+                //check_restrictii_implicite();
+        }
+        return ok;
+}
+//---------------------------------------------------------------------------
+void TF_optimizare::find_var_explicite(int id)
+{
+        ve.clear();
+        String expr=sg_var_implicite->Cells[1][id-n];
+        for(int i=k;i>0;i--)
+                if (expr.Pos("x"+IntToStr(i)))
+                        ve.push_back(i);
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_optimizare::Edit_var_Change(TObject *Sender)
+{
+        int aux=0;
+        try{
+                aux=((TEdit*)Sender)->Text.ToInt();
+        }catch(...){}
+        switch(((TEdit*)Sender)->Tag)
+        {
+                case 1: if(aux!=n) n=aux; k=m+n;
+                        break;
+                case 2: if(aux!=m) m=aux; k=m+n;
+                        break;
+                case 3: if(aux!=nr_iteratii) nr_iteratii=aux;
+                        break;
+                case 4: if(aux!=MaxF) MaxF=aux;
+                        break;
+                case 5: if(aux!=beta) beta=aux;
+                        break;
+        }
+}
+//---------------------------------------------------------------------------
+void TF_optimizare::afiseaza_solutia()
+{
+        for (int i=1;i<=n;i++)
+                sg_solutie->Cells[1][i]=IntToStr(sol[i]);
+        Edit1->Text=IntToStr(F_value);
+}
+//---------------------------------------------------------------------------
+void TF_optimizare::salveaza_solutia(int val)
+{
+        sol.clear();
+        for (int i=0;i<=k;i++)
+                sol.push_back(x[i]);
+        F_value=val;        
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_optimizare::sg_restrictiiSelectCell(TObject *Sender,
+      int ACol, int ARow, bool &CanSelect)
+{
+        int g=eval(sg_restrictii->Cells[1][ARow]);
+        int h=eval(sg_restrictii->Cells[3][ARow]);
+        Edit4->Text=IntToStr(g)+" <= "+sg_restrictii->Cells[2][ARow]+" <= "+IntToStr(h);
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_optimizare::BitBtn3Click(TObject *Sender)
+{
+        if(MessageDlg("Sunteti sigur ca doriti sa salvati valorile in baza?",mtConfirmation,TMsgDlgButtons()<<mbYes<<mbNo,0)==mrYes)
+        {
+                q->SQL->Clear();
+                q->SQL->Add("UPDATE config SET config.value='"+Edit_var_explicite->Text+"' WHERE config.key like 'var_explicite'");
+                q->ExecSQL();
+                q->SQL->Clear();
+                q->SQL->Add("UPDATE config SET config.value='"+Edit_var_implicite->Text+"' WHERE config.key like 'var_implicite'");
+                q->ExecSQL();
+                q->SQL->Clear();
+                q->SQL->Add("UPDATE config SET config.value='"+Edit_nr_iteratii->Text+"' WHERE config.key like 'nr_iteratii'");
+                q->ExecSQL();
+                q->SQL->Clear();
+                q->SQL->Add("UPDATE config SET config.value='"+Edit_max_f->Text+"' WHERE config.key like 'max_f'");
+                q->ExecSQL();
+                q->SQL->Clear();
+                q->SQL->Add("UPDATE config SET config.value='"+Edit_beta->Text+"' WHERE config.key like 'beta'");
+                q->ExecSQL();
+                for (int i=1;i<=k;i++)
+                {
+                        q->SQL->Clear();
+                        q->SQL->Add("UPDATE config SET config.value='"+sg_restrictii->Cells[1][i]+"' WHERE config.key like 'g"+IntToStr(i)+"'");
+                        q->ExecSQL();
+                        q->SQL->Clear();
+                        q->SQL->Add("UPDATE config SET config.value='"+sg_restrictii->Cells[3][i]+"' WHERE config.key like 'h"+IntToStr(i)+"'");
+                        q->ExecSQL();
+                }
+                for(int i=n+1;i<=k;i++)
+                {
+                        q->SQL->Clear();
+                        q->SQL->Add("UPDATE config SET config.value='"+sg_var_implicite->Cells[1][i-n]+"' WHERE config.key like 'x"+IntToStr(i)+"'");
+                        q->ExecSQL();
+                }
+                q->SQL->Clear();
+                q->SQL->Add("UPDATE config SET config.value='"+f+"' WHERE config.key like 'f'");
+                q->ExecSQL();
+                ShowMessage("Gata! Salvarea datelor s-a incheiat cu succes.");
+        }
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_optimizare::BitBtn2Click(TObject *Sender)
+{
+        make_function();
+        make_restrictii(k);
+        make_var_implicite(m);
+        make_complex_initial();
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_optimizare::BitBtn4Click(TObject *Sender)
+{
+        create_function();        
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_optimizare::BitBtn5Click(TObject *Sender)
+{
+        if(MessageDlg("Sunteti sigur ca doriti sa salvati solutia in baza?",mtConfirmation,TMsgDlgButtons()<<mbYes<<mbNo,0)==mrYes)
+        {
+                for(int i=1;i<=n;i++)
+                {
+                        q->SQL->Clear();
+                        q->SQL->Add("UPDATE config SET config.value='"+sg_solutie->Cells[1][i]+"' WHERE config.key like 'x"+IntToStr(i)+"'");
+                        q->ExecSQL();
+                }
+        }
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_optimizare::BitBtn6Click(TObject *Sender)
+{
+        double result=-1;
+        int err;
+        String expr=f;
+        for(int i=n;i>0,expr.Pos("x");i--)
+                expr=StringReplace(expr,"x"+IntToStr(i),sg_complex_initial->Cells[1][i],TReplaceFlags() << rfReplaceAll);
+        err = ExpressionEvaluator::calculateDouble(expr.c_str(), result);
+
+        if (err != ExpressionEvaluator::eval_ok)
+                ShowMessage("Nu se poate calcula!");
+        else
+                Edit1->Text=FloatToStr(result);
+}
+//---------------------------------------------------------------------------
+
+//---------------------------------------------------------------------------
+#include <vcl.h>
+#pragma hdrstop
+
+#include "situatie.h"
+#include "main.h"
+//---------------------------------------------------------------------------
+#pragma package(smart_init)
+#pragma resource "*.dfm"
+TF_situatie *F_situatie;
+//---------------------------------------------------------------------------
+__fastcall TF_situatie::TF_situatie(TComponent* Owner)
+        : TForm(Owner)
+{
+}
+//---------------------------------------------------------------------------
+void __fastcall TF_situatie::FormShow(TObject *Sender)
+{
+        get_sol();
+        lista->RowCount=2;
+        TStringList *header=new TStringList();
+        header->CommaText=",Fizic,Plecat,Transformat,Vacant,Optim,Dif";
+        lista->Rows[0]=header;
+        delete header;
+        q->SQL->Clear();
+        q->SQL->Add("SELECT grade.grad, distributie_posturi.fizic, distributie_posturi.fizic_plecat, ");
+        q->SQL->Add("distributie_posturi.transformat, distributie_posturi.vacant ");
+        q->SQL->Add("FROM distributie_posturi INNER JOIN grade ON distributie_posturi.tip = grade.id");
+        q->Open();
+        int i=1;
+        while (!q->Eof)
+        {
+                int dif=0;
+                lista->Cells[0][i]=q->FieldByName("grad")->AsString;
+                lista->Cells[1][i]=q->FieldByName("fizic")->AsString;
+                lista->Cells[2][i]=q->FieldByName("fizic_plecat")->AsString;
+                lista->Cells[3][i]=q->FieldByName("transformat")->AsString;
+                lista->Cells[4][i]=q->FieldByName("vacant")->AsString;
+                dif+=q->FieldByName("fizic")->AsInteger;
+                dif+=q->FieldByName("fizic_plecat")->AsInteger;
+                dif+=q->FieldByName("transformat")->AsInteger;
+                dif+=q->FieldByName("vacant")->AsInteger;
+                dif=sol[i]-dif;
+                lista->Cells[5][i]=sol[i];
+                lista->Cells[6][i]=dif;
+                i++;
+                q->Next();
+                if(!q->Eof)
+                        lista->RowCount++;
+        }
+        q->Close();
+}
+//---------------------------------------------------------------------------
+void TF_situatie::get_sol()
+{
+        n=0;
+        sol.clear();
+        sol.push_back(0);
+        q->SQL->Clear();
+        q->SQL->Add("SELECT config.value FROM config WHERE config.key like 'var_explicite'");
+        q->Open();
+        if(!q->Eof)
+                n=q->FieldByName("value")->AsInteger;
+        q->Close();
+        for (int i=1;i<=n;i++)
+        {
+                q->SQL->Clear();
+                q->SQL->Add("SELECT config.value FROM config WHERE config.key like 'x"+IntToStr(i)+"'");
+                q->Open();
+                if(!q->Eof)
+                        sol.push_back(q->FieldByName("value")->AsInteger);
+                else
+                        sol.push_back(0);
+                q->Close();
+        }
+}
+//---------------------------------------------------------------------------
+#include <stdlib.h>
+#include <string.h>
+#include "expressionevaluator.h"
+
+/*
+  History
+  ----------
+  Sunday, November 2, 2003
+             * Initial version
+
+  Monday, November 3, 2003
+             * Fixed precedence rule of multiplication
+
+  Tuesday, November 4, 2003
+             * Fixed a bug in isOperator()
+             * Added support for negative and positive numbers as: -1 or +1
+               (initially they were supported as: 0-1 or 0+1)
+             * Added exception handling and foolproofs against malformed expression
+             * Added >=, <=, != operators
+*/
+
+/* ----------------------------------------------------------------------------- 
+ * Copyright (c) 2003 Lallous <lallousx86@yahoo.com>
+ * All rights reserved.
+ * 
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ * 
+ * THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS ``AS IS'' AND
+ * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ * ARE DISCLAIMED.  IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE
+ * FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ * DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+ * OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+ * HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+ * LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+ * OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+ * SUCH DAMAGE.
+ * ----------------------------------------------------------------------------- 
+ */
+
+/*
+
+  ExpressionEvaluator is a set of functions allowing you to evaluate a given expression.
+  Currently two versions are exported from the ExpressionEvaluator namespace:
+
+  int ExpressionEvaluator::calculateLong(std::string expr, long &result);
+  int ExpressionEvaluator::calculateDouble(std::string expr, double &result);
+
+  Both functions might return an error code defined in the header file / enum having
+  set of values as eval_XXXX.
+  To check for success, do this:
+  if (ExpressionEvaluator::calculateXXX(expr, xxx) == ExpressionEvaluator::eval_ok)
+  {
+    // .......
+  }
+
+*/
+
+
+namespace ExpressionEvaluator
+{
+  using std::string;
+  const char *operator_mul   = "*";
+  const char *operator_div   = "/";
+  const char *operator_idiv  = "\\";
+  const char *operator_mod   = "%";
+  const char *operator_add   = "+";
+  const char *operator_sub   = "-";
+  const char *operator_xor   = "^";
+  const char *operator_band  = "&";
+  const char *operator_bor   = "|";
+  const char *operator_land  = "&&";
+  const char *operator_lor   = "||";
+  const char *operator_nor   = "!|";
+  const char *operator_nand  = "!&";
+  const char *operator_iseq  = "==";
+  const char *operator_ne    = "!=";
+  const char *operator_shl   = "<<";
+  const char *operator_shr   = ">>";
+  const char *operator_lt    = "<";
+  const char *operator_gt    = ">";
+  const char *operator_gte   = ">=";
+  const char *operator_lte   = "<=";
+
+  struct operator_t
+  {
+    const char *op;
+    int  precedence;
+  };
+
+  const operator_t operators[] =
+  {
+    {"<>=*/%+-^&|\\", -1}, // Operators[0] is reserved for storing all symbols that can be used in operators
+    {operator_mul, 19}, 
+    {operator_div, 19}, {operator_idiv, 19}, 
+    {operator_mod, 18},
+    {operator_shl, 17}, {operator_shr, 17},
+    {operator_sub, 16}, {operator_add, 16},
+    {operator_xor, 15}, {operator_band, 15}, {operator_bor, 15}, {operator_nor, 15}, 
+    {operator_land, 14}, {operator_lor, 14}, {operator_nand, 15},
+    {operator_iseq, 13}, {operator_lt, 13}, {operator_gt, 13},
+    {operator_gte, 13}, {operator_ne, 13}, {operator_lte, 13}
+  };
+  
+  // Returns < 0 if 'op' is not an operator
+  // Otherwise it returns the index of the operator in the 'operators' array
+  // The index can be used to get the operator's precedence value.
+  int isOperator(string op)
+  {
+    int i = 0, oplen = 0;
+    string s = operators[0].op;
+    // scan as long as it is a valid operator
+    // an operator might  have not just one symbol to represent it
+
+    while (i<op.length())
+    {
+      if (s.find(op[i]) == s.npos)
+        break;
+      oplen++;
+      i++;
+    }
+
+    // no valid symbol in operator!s
+    if (!oplen)
+      return -1;
+
+    // identify what operator that is and return its index
+    // 1 = highest , N = lowest
+    // -1 = invalid operator
+    s = op.substr(0, oplen);
+    for (i=1; i<sizeof(operators)/sizeof(operator_t); i++)
+    {
+      if (s == operators[i].op)
+        return i;
+    }
+    return -1;
+  }
+
+  // returns the operands length.
+  // scans as long as the current value is an alphanumeric or a decimal seperator
+  int getToken(string str)
+  {
+    int i=0, tokenLen = 0;
+    while ( (i<str.length()) && (isalnum(str[i]) || (str[i]=='.')))
+    {
+      tokenLen++;
+      i++;
+    }
+    return tokenLen;
+  }
+
+  int toRPN(string exp, string &rpn)
+  {
+    std::stack<string> st;
+    string token, topToken;
+    char token1;
+    int  tokenLen, topPrecedence, idx, precedence;
+    string SEP(" "), EMPTY("");
+
+    rpn = "";
+
+    for (int i=0; i<exp.length();i++)
+    {
+      token1 = exp[i];
+
+      // skip white space
+      if (isspace(token1))
+        continue;
+
+      // push left parenthesis
+      else if (token1 == '(')
+      {
+        st.push(EMPTY+token1);
+        continue;
+      }
+
+      // flush all stack till matching the left-parenthesis
+      else if (token1 == ')')
+      {
+        for (;;)
+        {
+          // could not match left-parenthesis
+          if (st.empty())
+            return eval_unbalanced;
+
+          topToken = st.top();
+          st.pop();
+          if (topToken == "(")
+            break;
+          rpn.append(SEP + topToken);
+        }
+        continue;
+      }
+
+      // is this an operator?
+      idx = isOperator(exp.substr(i));
+    
+      // an operand
+      if (idx < 0)
+      {
+        tokenLen = getToken(exp.substr(i));
+        if (tokenLen == 0)
+          return eval_invalidoperand;
+
+        token = exp.substr(i, tokenLen);
+        rpn.append(SEP + token);
+        i += tokenLen - 1;
+        continue;
+      }
+
+      // is an operator
+      else
+      {
+        // expression is empty or last operand an operator
+        if (rpn.empty() || (isOperator(token) > 0))
+        {
+          rpn.append(SEP + "0");
+        }
+        // get precedence
+        precedence = operators[idx].precedence;
+        topPrecedence = 0;
+
+        // get current operator 
+        tokenLen = strlen(operators[idx].op);
+        token    = exp.substr(i, tokenLen);
+        i += tokenLen - 1;
+        for (;;)
+        {
+          // get top's precedence
+          if (!st.empty())
+          {
+            topToken = st.top();
+            idx = isOperator(topToken.c_str());
+            if (idx < 0)
+              topPrecedence = 1; // give a low priority if operator not ok!
+            else
+              topPrecedence = operators[idx].precedence;
+          }
+
+          if (st.empty() || st.top() == "(" ||
+              precedence > topPrecedence
+             )
+          {
+            st.push(token);
+            break;
+          }
+          // operator has lower precedence then pop it
+          else
+          {
+            st.pop();
+            rpn.append(SEP + topToken);
+          }
+        }
+        continue;
+      }
+    }
+
+    for (;;)
+    {
+      if (st.empty())
+        break;
+      topToken = st.top();
+      st.pop();
+      if (topToken != "(")
+        rpn.append(SEP + topToken);
+      else
+      {
+        return eval_unbalanced;
+      }
+    }
+    return eval_ok;
+  }
+
+  template <typename T>
+  int evaluateRPN(string rpn, T &result)
+  {
+    std::stack<T> st;
+    char token1;
+    string token;
+    T r, op1, op2;
+    int idx, tokenLen;
+
+    for (int i=0;i<rpn.length();i++)
+    {
+      token1 = rpn[i];
+      if (isspace(token1))
+        continue;
+
+      idx = isOperator(rpn.substr(i));
+
+      // not an operator
+      if (idx < 0)
+      {
+        tokenLen = getToken(rpn.substr(i));
+        token    = rpn.substr(i, tokenLen);
+        char *errstr;
+        double d = strtod(token.c_str(), &errstr);
+        if (*errstr)
+          return eval_invalidoperand;
+        r = d;
+        st.push(r);
+        i += tokenLen - 1;
+        continue;
+      }
+      // an operator
+      else
+      {
+        // get operand1 and op2
+        op2 = st.top(); st.pop();
+        if (!st.empty())
+        {
+          op1 = st.top(); st.pop();
+        } else
+          return eval_unbalanced;
+
+        tokenLen = strlen(operators[idx].op);
+        token    = rpn.substr(i, tokenLen);
+        i += tokenLen - 1;
+
+        if (token == operator_mul)
+          r = op1 * op2;
+        else if (token == operator_idiv)
+          r = (long) (op1 / op2);
+        else if (token == operator_div)
+          r = op1 / op2;
+        else if (token == operator_mod)
+          r = (long)op1 % (long)op2;
+        else if (token == operator_add)
+          r = op1 + op2;
+        else if (token == operator_sub)
+          r = op1 - op2;
+        else if (token == operator_land)
+          r = op1 && op2;
+        else if (token == operator_band)
+          r = (long)op1 & (long)op2;
+        else if (token == operator_lor)
+          r = op1 || op2;
+        else if (token == operator_bor)
+          r = (long)op1 | (long)op2;
+        else if (token == operator_xor)
+          r = (long)op1 ^ (long)op2;
+        else if (token == operator_nor)
+          r = ~((long)op1 | (long)op2);
+        else if (token == operator_nand)
+          r = ~((long)op1 & (long)op2);
+        else if (token == operator_iseq)
+          r = op1 == op2;
+        else if (token == operator_ne)
+          r = op1 != op2;
+        else if (token == operator_shl)
+          r = (long)op1 << (long)op2;
+        else if (token == operator_shr)
+          r = (long)op1 >> (long)op2;
+        else if (token == operator_lt)
+          r = op1 < op2;
+        else if (token == operator_lte)
+          r = op1 <= op2;
+        else if (token == operator_gt)
+          r = op1 > op2;
+        else if (token == operator_gte)
+          r = op1 >= op2;
+        // push result
+        st.push(r);
+      }
+    }
+    result = st.top();
+    st.pop();
+    if (!st.empty())
+      return eval_evalerr;
+    return eval_ok;
+  }
+
+  template <typename T> int calculate(string expr, T &r)
+  {
+    string rpn;
+    int err = eval_evalerr; // unexpected error
+
+    try
+    {
+      if ( (err = toRPN(expr, rpn)) != eval_ok)
+        return err;
+      err = evaluateRPN(rpn, r);
+    }
+    catch(...)
+    {
+    }
+    return err;
+  }
+  
+  int calculateLong(string expr, long &r)
+  {
+    return calculate(expr, r);
+  }
+
+  int calculateDouble(string expr, double &r)
+  {
+    return calculate(expr, r);
+  }
+}//---------------------------------------------------------------------------
+#pragma hdrstop
+#include "eval.h"
+#include <stdlib.h>
+#include <string.h>
+#include <ctype.h>
+//---------------------------------------------------------------------------
+#pragma package(smart_init)
+/*
+
+  ExpressionEvaluator is a set of functions allowing you to evaluate a given expression.
+  Currently two versions are exported from the ExpressionEvaluator namespace:
+
+  int ExpressionEvaluator::calculateLong(std::string expr, long &result);
+  int ExpressionEvaluator::calculateDouble(std::string expr, double &result);
+
+  Both functions might return an error code defined in the header file / enum having
+  set of values as eval_XXXX.
+  To check for success, do this:
+  if (ExpressionEvaluator::calculateXXX(expr, xxx) == ExpressionEvaluator::eval_ok)
+  {
+    // .......
+  }
+
+*/
+namespace ExpressionEvaluator
+{
+  using std::string;
+  const char *operator_mul   = "*";
+  const char *operator_div   = "/";
+  const char *operator_idiv  = "\\";
+  const char *operator_mod   = "%";
+  const char *operator_add   = "+";
+  const char *operator_sub   = "-";
+  const char *operator_xor   = "^";
+  const char *operator_band  = "&";
+  const char *operator_bor   = "|";
+  const char *operator_land  = "&&";
+  const char *operator_lor   = "||";
+  const char *operator_nor   = "!|";
+  const char *operator_nand  = "!&";
+  const char *operator_iseq  = "==";
+  const char *operator_ne    = "!=";
+  const char *operator_shl   = "<<";
+  const char *operator_shr   = ">>";
+  const char *operator_lt    = "<";
+  const char *operator_gt    = ">";
+  const char *operator_gte   = ">=";
+  const char *operator_lte   = "<=";
+
+  struct operator_t
+  {
+    const char *op;
+    int  precedence;
+  };
+
+  const operator_t operators[] =
+  {
+    {"<>=*/%+-^&|\\", -1}, // Operators[0] is reserved for storing all symbols that can be used in operators
+    {operator_mul, 19}, 
+    {operator_div, 19}, {operator_idiv, 19}, 
+    {operator_mod, 18},
+    {operator_shl, 17}, {operator_shr, 17},
+    {operator_sub, 16}, {operator_add, 16},
+    {operator_xor, 15}, {operator_band, 15}, {operator_bor, 15}, {operator_nor, 15}, 
+    {operator_land, 14}, {operator_lor, 14}, {operator_nand, 15},
+    {operator_iseq, 13}, {operator_lt, 13}, {operator_gt, 13},
+    {operator_gte, 13}, {operator_ne, 13}, {operator_lte, 13}
+  };
+  
+  // Returns < 0 if 'op' is not an operator
+  // Otherwise it returns the index of the operator in the 'operators' array
+  // The index can be used to get the operator's precedence value.
+  int isOperator(string op)
+  {
+    int i = 0, oplen = 0;
+    string s = operators[0].op;
+    // scan as long as it is a valid operator
+    // an operator might  have not just one symbol to represent it
+
+    while (i<(int)op.length())
+    {
+      if (s.find(op[i]) == s.npos)
+        break;
+      oplen++;
+      i++;
+    }
+
+    // no valid symbol in operator!s
+    if (!oplen)
+      return -1;
+
+    // identify what operator that is and return its index
+    // 1 = highest , N = lowest
+    // -1 = invalid operator
+    s = op.substr(0, oplen);
+    for (i=1; i<sizeof(operators)/sizeof(operator_t); i++)
+    {
+      if (s == operators[i].op)
+        return i;
+    }
+    return -1;
+  }
+
+  // returns the operands length.
+  // scans as long as the current value is an alphanumeric or a decimal seperator
+  int getToken(string str)
+  {
+    int i=0, tokenLen = 0;
+    while ( (i<(int)str.length()) && (isalnum(str[i]) || (str[i]=='.')))
+    {
+      tokenLen++;
+      i++;
+    }
+    return tokenLen;
+  }
+
+  int toRPN(string exp, string &rpn)
+  {
+    std::stack<string> st;
+    string token, topToken;
+    char token1;
+    int  tokenLen, topPrecedence, idx, precedence;
+    string SEP(" "), EMPTY("");
+
+    rpn = "";
+
+    for (int i=0; i<(int)exp.length();i++)
+    {
+      token1 = exp[i];
+
+      // skip white space
+      if (isspace(token1))
+        continue;
+
+      // push left parenthesis
+      else if (token1 == '(')
+      {
+        st.push(EMPTY+token1);
+        continue;
+      }
+
+      // flush all stack till matching the left-parenthesis
+      else if (token1 == ')')
+      {
+        for (;;)
+        {
+          // could not match left-parenthesis
+          if (st.empty())
+            return eval_unbalanced;
+
+          topToken = st.top();
+          st.pop();
+          if (topToken == "(")
+            break;
+          rpn.append(SEP + topToken);
+        }
+        continue;
+      }
+
+      // is this an operator?
+      idx = isOperator(exp.substr(i));
+    
+      // an operand
+      if (idx < 0)
+      {
+        tokenLen = getToken(exp.substr(i));
+        if (tokenLen == 0)
+          return eval_invalidoperand;
+
+        token = exp.substr(i, tokenLen);
+        rpn.append(SEP + token);
+        i += tokenLen - 1;
+        continue;
+      }
+
+      // is an operator
+      else
+      {
+        // expression is empty or last operand an operator
+        if (rpn.empty() || (isOperator(token) > 0))
+        {
+          rpn.append(SEP + "0");
+        }
+        // get precedence
+        precedence = operators[idx].precedence;
+        topPrecedence = 0;
+
+        // get current operator 
+        tokenLen = strlen(operators[idx].op);
+        token    = exp.substr(i, tokenLen);
+        i += tokenLen - 1;
+        for (;;)
+        {
+          // get top's precedence
+          if (!st.empty())
+          {
+            topToken = st.top();
+            idx = isOperator(topToken.c_str());
+            if (idx < 0)
+              topPrecedence = 1; // give a low priority if operator not ok!
+            else
+              topPrecedence = operators[idx].precedence;
+          }
+
+          if (st.empty() || st.top() == "(" ||
+              precedence > topPrecedence
+             )
+          {
+            st.push(token);
+            break;
+          }
+          // operator has lower precedence then pop it
+          else
+          {
+            st.pop();
+            rpn.append(SEP + topToken);
+          }
+        }
+        continue;
+      }
+    }
+
+    for (;;)
+    {
+      if (st.empty())
+        break;
+      topToken = st.top();
+      st.pop();
+      if (topToken != "(")
+        rpn.append(SEP + topToken);
+      else
+      {
+        return eval_unbalanced;
+      }
+    }
+    return eval_ok;
+  }
+
+  template <typename T>
+  int evaluateRPN(string rpn, T &result)
+  {
+    std::stack<T> st;
+    char token1;
+    string token;
+    T r, op1, op2;
+    int idx, tokenLen;
+
+    for (int i=0;i<(int)rpn.length();i++)
+    {
+      token1 = rpn[i];
+      if (isspace(token1))
+        continue;
+
+      idx = isOperator(rpn.substr(i));
+
+      // not an operator
+      if (idx < 0)
+      {
+        tokenLen = getToken(rpn.substr(i));
+        token    = rpn.substr(i, tokenLen);
+        char *errstr;
+        double d = strtod(token.c_str(), &errstr);
+        if (*errstr)
+          return eval_invalidoperand;
+        r = d;
+        st.push(r);
+        i += tokenLen - 1;
+        continue;
+      }
+      // an operator
+      else
+      {
+        // get operand1 and op2
+        op2 = st.top(); st.pop();
+        if (!st.empty())
+        {
+          op1 = st.top(); st.pop();
+        } else
+          return eval_unbalanced;
+
+        tokenLen = strlen(operators[idx].op);
+        token    = rpn.substr(i, tokenLen);
+        i += tokenLen - 1;
+
+        if (token == operator_mul)
+          r = op1 * op2;
+        else if (token == operator_idiv)
+          r = (long) (op1 / op2);
+        else if (token == operator_div)
+          r = op1 / op2;
+        else if (token == operator_mod)
+          r = (long)op1 % (long)op2;
+        else if (token == operator_add)
+          r = op1 + op2;
+        else if (token == operator_sub)
+          r = op1 - op2;
+        else if (token == operator_land)
+          r = op1 && op2;
+        else if (token == operator_band)
+          r = (long)op1 & (long)op2;
+        else if (token == operator_lor)
+          r = op1 || op2;
+        else if (token == operator_bor)
+          r = (long)op1 | (long)op2;
+        else if (token == operator_xor)
+          r = (long)op1 ^ (long)op2;
+        else if (token == operator_nor)
+          r = ~((long)op1 | (long)op2);
+        else if (token == operator_nand)
+          r = ~((long)op1 & (long)op2);
+        else if (token == operator_iseq)
+          r = op1 == op2;
+        else if (token == operator_ne)
+          r = op1 != op2;
+        else if (token == operator_shl)
+          r = (long)op1 << (long)op2;
+        else if (token == operator_shr)
+          r = (long)op1 >> (long)op2;
+        else if (token == operator_lt)
+          r = op1 < op2;
+        else if (token == operator_lte)
+          r = op1 <= op2;
+        else if (token == operator_gt)
+          r = op1 > op2;
+        else if (token == operator_gte)
+          r = op1 >= op2;
+        // push result
+        st.push(r);
+      }
+    }
+    result = st.top();
+    st.pop();
+    if (!st.empty())
+      return eval_evalerr;
+    return eval_ok;
+  }
+
+  template <typename T> int calculate(string expr, T &r)
+  {
+    string rpn;
+    int err = eval_evalerr; // unexpected error
+
+    try
+    {
+      if ( (err = toRPN(expr, rpn)) != eval_ok)
+        return err;
+      err = evaluateRPN(rpn, r);
+    }
+    catch(...)
+    {
+    }
+    return err;
+  }
+  
+  int calculateLong(string expr, long &r)
+  {
+    return calculate(expr, r);
+  }
+
+  int calculateDouble(string expr, double &r)
+  {
+    return calculate(expr, r);
+  }
+}
+//---------------------------------------------------------------------------

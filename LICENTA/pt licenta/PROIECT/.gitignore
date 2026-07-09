@@ -1,0 +1,21 @@
+# Java
+target/
+*.class
+*.iml
+*.log
+# Maven wrapper
+.mvn/wrapper/maven-wrapper.jar
+# OS
+.DS_Store
+# Node
+node_modules/
+dist/
+.env
+# .NET desktop wrapper
+bin/
+obj/
+
+# Packaged app artifacts
+dist-executable/
+backend/src/main/resources/static/*
+!backend/src/main/resources/static/.gitkeep

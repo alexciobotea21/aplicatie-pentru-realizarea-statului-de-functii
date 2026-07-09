@@ -1,0 +1,26 @@
+STAT DE FUNCŢII																					
+Anul universitar 2025 - 2026																					
+																					
+Nr.	Denumirea postului	"Numele
+şi prenumele
+/ Vacant"	"Titlul ştiinţific
+(Dr. / Drd.)"	"Vechime în
+învăţământ sup."	Contract durată nedeterminată (DN) / durată determinată (DD)	Denumire disciplină	Facultatea	Ciclul de studii (L/M)	Limba predare (R/E/F/G)	Anul de studii	Seria	Nr. grupe	Nr. subgrupe	Activităţi didactice							"Vă rog să verificați ”HEADER-ul” și ”FOOTER-ul” acestui fișier.
+
+COMPLETAȚI / NU MODIFICAȚI"
+														Sem. 1		Sem. 2		Medie ore did. 	Total ore		
+														Curs	Apl.	Curs	Apl.				
+														ore_f săpt.	ore_f săpt.	ore_f săpt.	ore_f săpt.	ore_c săpt.	ore/an		
+1	Prof.	tht	Dr.	29	DN	Teoria sistemelor automate	A&C	L	R	II	AA	4	8			3		3			
+						Semnale si sisteme	A&C	L	R	II	AA	4	8	3				3			
+						Teoria sistemelor automate	A&C	L	R	II	AA		3				3	1.5			
+						Conducere doctorat	A&C	M	R	VI	Aut		1		1			0.5			
+						 Total								3	1	3	3	8	224		
+						Alte activităţi în norma didactică													1152		
+						Norma de cercetare													344		
+						TOTAL 													1720		
+2	Prof.	yhyunyt	Dr.	38	DN	Prelucrarea semnalelor	A&C	L	R	III	B	6	11	2				2			
+						Identificarea sistemelor	A&C	L	R	IV	B	6	11	3				3			
+						Identificarea sistemelor	A&C	L	R	IV	B		4		4			2			
+						Conducere doctorat	A&C	M	R	VI	Aut		2		2			1			
+						 Total								5	6	0	0	8	224		
